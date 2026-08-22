@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://picfolio.co.uk/sitemap.xml

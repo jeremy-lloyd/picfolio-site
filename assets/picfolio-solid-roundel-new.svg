@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="77 77 870 870" width="870" height="870" role="img" aria-label="Photo icon">
+  <title>Photo icon</title>
+  
+  <circle cx="512" cy="512" r="368" fill="#FCFCFC"></circle>
+  <circle cx="512" cy="512" r="367.5" fill="none" stroke="#056472" stroke-width="125"></circle>
+  <circle cx="622" cy="393" r="56" fill="#FD5230"></circle>
+  <path d="M 302 651 L 448 474 L 575 608 L 630 555 L 714 662 A 251 251 0 0 1 302 651 Z" fill="#056472" stroke="#056472" stroke-width="26" stroke-linejoin="round"></path>
+</svg>
