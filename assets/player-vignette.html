@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picfolio — "A minute with the player" (embeddable vignette)</title>
+<style>
+/* ==========================================================================
+   Self-contained per the motion brief: inline CSS + JS, scenery as CSS
+   gradients, icons inline SVG, the brand roundel a data: URL. No external
+   requests, no focusable elements (decorative, aria-hidden).
+   To embed: lift <figure class="vignette"> plus this <style> and the two
+   <script> blocks. The design space is 1180×760, scaled to its container.
+   ========================================================================== */
+:root {
+  --pf-text: #e6e8f2; --pf-text-2: #cdd2e8; --pf-text-3: #b9bed6; --pf-text-4: #9aa0bf; --pf-text-5: #6f7594;
+  --accent: #8fcdbd; --accent-hover: #a9dccd; --accent-deep: #2f9179; --accent-ink: #0b2b26;
+  --pf-top-bg: rgba(8,8,12,.72); --pf-bar-bg: rgba(6,6,10,.76);
+  --panel-navy: #1c2247; --panel-navy-2: #252d5c; --hairline-navy: #4f5b98;
+  --product-font: "Segoe UI", "Trebuchet MS", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+}
+html, body { margin: 0; }
+body { background: #0c101f; padding: 0; font-family: var(--product-font); }
+figure.vignette { margin: 0; max-width: none; }
+figure.vignette > .shot { border-radius: 16px; overflow: hidden; box-shadow: none; background: transparent; isolation: isolate; transform: translateZ(0); clip-path: inset(0 round 16px); }
+.pf-fit { position: relative; width: 100%; min-width: 0; max-width: calc(var(--dw) * 1px); margin-inline: auto; aspect-ratio: var(--dw) / var(--dh); overflow: hidden; }
+.pf-fit-inner { width: calc(var(--dw) * 1px); height: calc(var(--dh) * 1px); transform-origin: top left; }
+.pf { font-family: var(--product-font); color: var(--pf-text); line-height: normal; }
+.pf * { box-sizing: border-box; }
+/* --- the placeholder scenery (the product's own gradient landscapes) ----- */
+.scene { position: relative; overflow: hidden; background: var(--sky-b); }
+.scene i { position: absolute; display: block; }
+.scene .sky { inset: 0; background: linear-gradient(170deg, var(--sky-a) 8%, var(--sky-b) 96%); }
+.scene .orb { width: 21%; aspect-ratio: 1; border-radius: 50%; background: var(--orb); left: var(--ox, 16%); top: var(--oy, 15%); }
+.scene .m1 { inset: auto 0 0 0; height: 56%; background: var(--m1); opacity: .92;
+  clip-path: polygon(0 66%, 26% 30%, 48% 50%, 70% 22%, 84% 44%, 100% 30%, 100% 100%, 0 100%); }
+.scene .m2 { inset: auto 0 0 0; height: 44%; background: var(--m2);
+  clip-path: polygon(0 74%, 22% 44%, 46% 64%, 68% 34%, 88% 62%, 100% 46%, 100% 100%, 0 100%); }
+.scene .water { inset: auto 0 0 0; height: 15%; background: var(--water); }
+.sc-kotor    { --sky-a: #1e4250; --sky-b: #e5a51a; --orb: #e6521e; --m1: #5f8375; --m2: #37628a; --water: #1d4a6b; }
+.sc-blue     { --sky-a: #254e3c; --sky-b: #a9d8bb; --orb: #cdebd3; --m1: #1c4433; --m2: #0b2119; --water: #0b221a; }
+.sc-lantern  { --sky-a: #6a0b8a; --sky-b: #e0338c; --orb: #f2c033; --m1: #8e46a8; --m2: #5c1a7c; --water: #3a0a5e; }
+.sc-ridge    { --sky-a: #031168; --sky-b: #0aa5d8; --orb: #b6e2ef; --m1: #0a78b5; --m2: #01326d; --water: #003f7a; }
+.sc-harbour  { --sky-a: #55322e; --sky-b: #e0724a; --orb: #eac189; --m1: #6b5570; --m2: #3e3f5b; --water: #2b2c42; }
+.sc-adriatic { --sky-a: #2f2d43; --sky-b: #c8b3ae; --orb: #e7dddb; --m1: #6a6a86; --m2: #43466a; --water: #2d3049; }
+
+
+/* --- the player --------------------------------------------------------- */
+.pf-player { position: relative; height: 100%; display: flex; flex-direction: column; background: rgba(5,5,8,.97); overflow: hidden; }
+.pf-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px;
+  background: var(--pf-top-bg); backdrop-filter: blur(28px) saturate(1.35); flex: 0 0 auto; z-index: 5;
+}
+.pf-top-left, .pf-top-right { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pf-brand { display: flex; align-items: center; gap: 8px; padding-right: 4px; flex: 0 0 auto; }
+.pf-brand img { width: 24px; height: 24px; }
+.pf-brand b { font-size: 13.5px; font-weight: 700; color: var(--pf-text); letter-spacing: .01em; }
+.pf-sep { width: 1px; height: 22px; background: rgba(255,255,255,.14); flex: 0 0 auto; }
+.pf-counter {
+  font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--pf-text);
+  background: rgba(28,34,71,.8); border: 1px solid var(--hairline-navy);
+  padding: 4px 12px; border-radius: 999px; flex: 0 0 auto;
+}
+.pf-res {
+  display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px;
+  font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+  border: 1px solid rgba(143,205,189,.55); color: var(--accent); flex: 0 0 auto;
+}
+.pf-info { font-size: 12.5px; color: var(--pf-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pf-pill {
+  background: rgba(28,34,71,.8); border: 1px solid var(--hairline-navy); color: var(--pf-text);
+  display: flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 600; white-space: nowrap; flex: 0 0 auto;
+}
+.pf-pill.is-open { background: rgba(143,205,189,.24); border-color: var(--accent); color: #dff1ea; }
+.pf-icon-btn {
+  width: 31px; height: 31px; display: grid; place-items: center; padding: 0; flex: 0 0 auto;
+  background: rgba(28,34,71,.8); border: 1px solid var(--hairline-navy); border-radius: 999px; color: var(--pf-text);
+}
+.pf-stage { position: relative; flex: 1 1 auto; min-height: 0; background: #000; overflow: hidden; }
+.pf-stage > .scene, .pf-cross { position: absolute; inset: 0 3.2%; }
+
+/* scrub strip — docked over the bottom of the image, full-bleed, and the
+   thumbs keep each picture's own aspect (height 56, width auto) */
+.pf-thumbs {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 4;
+  display: flex; gap: 7px; padding: 4px 16px 10px; overflow: hidden;
+  -webkit-mask: linear-gradient(90deg, #000 0, #000 calc(100% - 48px), transparent 100%);
+  mask: linear-gradient(90deg, #000 0, #000 calc(100% - 48px), transparent 100%);
+}
+.pf-thumbwrap { position: relative; flex: 0 0 auto; }
+.pf-thumb {
+  display: block; position: relative; height: 56px; width: auto; aspect-ratio: 3 / 2;
+  border-radius: 6px; overflow: hidden; opacity: .45; border: 2px solid transparent;
+}
+.pf-thumb.portrait { aspect-ratio: 3 / 4; }
+.pf-thumb.cur { opacity: 1; border-color: var(--accent); }
+.pf-thumb .scene { position: absolute; inset: 0; }
+.pf-thumb-preview {
+  position: absolute; z-index: 9; background: rgba(10,12,24,.92); border: 1px solid var(--hairline-navy);
+  border-radius: 10px; padding: 5px; box-shadow: 0 12px 34px rgba(0,0,0,.55);
+}
+.pf-thumb-preview .shot { display: block; width: 168px; aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; position: relative; }
+/* the preview's scene is an inline span in the markup — give it a box */
+.pf-thumb-preview .shot > .scene { position: absolute !important; inset: 0; display: block; width: auto !important; height: auto !important; }
+.pf-thumb-preview .cap {
+  display: block; margin-top: 5px; font-size: 11px; color: #cdd2e8; font-weight: 600;
+  width: 0; min-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center;
+}
+
+/* transport */
+.pf-bar {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 14px;
+  flex-wrap: wrap; row-gap: 8px; padding: 14px 16px; background: var(--pf-bar-bg); flex: 0 0 auto;
+}
+.pf-bar > * { flex: 0 0 auto; }
+.pf-group { display: flex; align-items: center; gap: 2px; }
+.pf-btn {
+  background: none; border: none; color: var(--pf-text); display: flex; align-items: center; gap: 6px;
+  padding: 8px 9px; border-radius: 10px; font-size: 12.5px; font-weight: 600; white-space: nowrap;
+}
+.pf-btn.on { color: var(--accent); background: rgba(143,205,189,.17); }
+.pf-play {
+  background: var(--accent); border: none; color: var(--panel-navy); display: flex; align-items: center; gap: 8px;
+  padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 800; margin: 0 6px;
+}
+.pf-speed { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; width: 420px; }
+.pf-speed-lbl { font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.pf-speed-col { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.pf-range { position: relative; height: 14px; display: flex; align-items: center; }
+.pf-range .track { height: 4px; width: 100%; border-radius: 999px; background: rgba(255,255,255,.22); }
+.pf-range .fill { position: absolute; left: 0; height: 4px; width: 54%; border-radius: 999px; background: var(--accent); }
+.pf-range .knob { position: absolute; left: 54%; width: 13px; height: 13px; margin-left: -6px; border-radius: 50%; background: var(--accent); }
+.pf-speed-ends { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--pf-text-4); letter-spacing: .04em; text-transform: uppercase; }
+.pf-speed-val { font-size: 12px; min-width: 92px; color: var(--pf-text-3); font-variant-numeric: tabular-nums; }
+
+/* the four dropdown fields */
+.pf-fields {
+  display: flex; align-items: flex-end; justify-content: center; gap: 6px;
+  padding: 6px 16px 14px; background: var(--pf-bar-bg); flex: 0 0 auto;
+}
+.pf-field { display: flex; flex-direction: column; gap: 2px; min-width: 80px; }
+.pf-field-label { font-size: 10px; color: var(--accent); font-weight: 800; letter-spacing: .09em; text-transform: uppercase; padding-left: 2px; }
+.pf-select {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: rgba(28,34,71,.8); color: var(--pf-text); border: 1px solid var(--hairline-navy);
+  border-radius: 999px; padding: 6px 12px 6px 14px; font-size: 12.5px; font-weight: 600; white-space: nowrap;
+}
+.pf-select .lead { display: flex; align-items: center; gap: 7px; }
+
+/* --- the animated vignette ("A minute with the player") ------------------ */
+/* Overlay layout: the stage fills the whole player and every piece of chrome
+   floats over it, so when the chrome fades the photography owns the frame —
+   exactly the product's full-screen behaviour, never a letterbox. */
+.pf-player--vig .pf-stage { position: absolute; inset: 0; }
+.pf-player--vig .pf-cross { inset: 0; }
+.pf-cross > .scene { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease, transform 1.2s ease; }
+.pf-cross > .scene.is-lit { opacity: 1; }
+.pf-player--vig .pf-top { position: absolute; left: 0; right: 0; top: 0; z-index: 6; }
+.pf-chrome-dock { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; }
+.pf-chrome-dock .pf-thumbs { position: static; }
+.pf-thumbs-rail { display: flex; gap: 7px; transition: transform .5s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+.pf-thumb { transition: opacity .25s ease, border-color .25s ease; }
+.pf-thumb.hov { opacity: .85; }
+/* chrome auto-hide: only while playing, after ~2.6s idle */
+.pf-chrome { transition: opacity .3s ease; }
+[data-chrome="off"] .pf-chrome { opacity: 0; }
+.pf-player--vig .pf-thumb-preview { z-index: 9; transition: opacity .16s ease; }
+.pf-player--vig .pf-thumb-preview[hidden] { display: block; opacity: 0; visibility: hidden; }
+/* the heart, lit */
+[data-heart].lit { color: var(--accent); }
+[data-heart].lit svg path { fill: var(--accent); stroke: var(--accent); }
+[data-heart].lit svg { animation: vgHeart .5s cubic-bezier(.34,1.56,.64,1); }
+@keyframes vgHeart { 0% { transform: scale(.7) } 60% { transform: scale(1.18) } 100% { transform: scale(1) } }
+/* press states */
+.pf-play.is-press { filter: brightness(1.12); transform: scale(.96); }
+.pf-play { transition: transform .12s ease, filter .12s ease; }
+.pf-btn, .pf-thumb { transition-property: opacity, border-color, transform; }
+/* the filter dropdown (opens above the Filter field during the vignette) */
+.pf-menu { position: absolute; z-index: 12; background: #252d5c; border: 1px solid #4f5b98; border-radius: 12px;
+  padding: 6px; min-width: 190px; box-shadow: 0 10px 30px rgba(0,0,0,.5); display: flex; flex-direction: column; gap: 1px; }
+.pf-menu[hidden] { display: flex; opacity: 0; visibility: hidden; }
+.pf-menu { transition: opacity .18s ease; }
+.pf-menu-item { color: var(--pf-text); display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 9px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600; }
+.pf-menu-item.active { color: var(--accent); }
+.pf-menu-item.hov { background: rgba(255,255,255,.12); }
+.pf-menu-head { font-size: 10px; color: var(--accent); font-weight: 800; letter-spacing: .1em;
+  text-transform: uppercase; padding: 7px 10px 3px; }
+
+/* Slide mode: the incoming image pushes in from the right */
+[data-tx="slide"] .pf-cross > .scene { transition: opacity .05s linear, transform .9s cubic-bezier(.3,.8,.3,1); }
+[data-tx="slide"] .pf-cross > .scene.is-lit { animation: vgSlide .9s cubic-bezier(.3,.8,.3,1) both; z-index: 1; }
+@keyframes vgSlide { from { transform: translateX(100%); } to { transform: translateX(0); } }
+/* mode handover: keep transforms tweening rather than snapping */
+.pf-cross > .scene { will-change: transform, opacity; }
+/* Ken Burns mode: picked in the "Choose a transition" chapter */
+/* ► Ken Burns drifts at constant velocity — linear, or the restart reads as a lurch */
+[data-tx="kb"] .pf-cross > .scene.is-lit { animation: vgKb 5.6s linear both; }
+/* the outgoing layer holds the drift's end frame while it fades — no snap back */
+[data-tx="kb"] .pf-cross > .scene:not(.is-lit) { transform: scale(1.08); }
+@keyframes vgKb { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+/* the cursor: part of the design language — a soft translucent pointer */
+.vg-cursor {
+  position: absolute; z-index: 20; width: 22px; height: 22px; margin: -11px 0 0 -11px;
+  border-radius: 50%; background: rgba(255,255,255,.5); border: 1.5px solid rgba(255,255,255,.85);
+  box-shadow: 0 2px 10px rgba(0,0,0,.45), inset 0 0 6px rgba(255,255,255,.35);
+  left: 0; top: 0; opacity: 0; pointer-events: none;
+  transition: transform 1s cubic-bezier(.33,.01,.26,1), opacity .5s ease;
+}
+.vg-ripple {
+  position: absolute; z-index: 19; width: 22px; height: 22px; margin: -11px 0 0 -11px;
+  border-radius: 50%; border: 2px solid rgba(255,255,255,.7); pointer-events: none;
+  animation: vgRipple .55s ease-out forwards;
+}
+@keyframes vgRipple { from { transform: scale(.6); opacity: .9 } to { transform: scale(2.4); opacity: 0 } }
+/* off screen or hidden tab: everything freezes */
+.pf-player--vig.is-asleep * { transition: none !important; animation: none !important; }
+
+
+</style>
+</head>
+<body>
+<figure class="vignette" aria-hidden="true">
+  <div class="shot">
+    <div class="pf-fit" style="--dw:1180; --dh:510">
+      <div class="pf-fit-inner pf">
+                <div class="pf-player pf-player--vig" data-vignette aria-hidden="true">
+
+                  <div class="pf-stage">
+                    <div class="pf-cross" data-cross>
+                      <div class="scene sc-harbour is-lit" data-layer style="--ox:52%;--oy:14%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></div>
+                      <div class="scene sc-kotor" data-layer style="--ox:14%;--oy:18%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></div>
+                    </div>
+                  </div>
+
+                  <div class="pf-top pf-chrome">
+                    <div class="pf-top-left">
+                      <span class="pf-brand"><img src="picfolio-solid-roundel-new.svg" alt="" width="24" height="24"><b>Picfolio</b></span>
+                      <span class="pf-sep"></span>
+                      <span class="pf-counter" data-counter>5 / 24</span>
+                      <span class="pf-res">HD</span>
+                      <span class="pf-info" data-info>Harbour-lights-5.jpg — 1600×1067 — 45 KB</span>
+                    </div>
+                    <div class="pf-top-right">
+                      <span class="pf-pill"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="5" height="5" rx="1.2"/><rect x="9" y="2" width="5" height="5" rx="1.2"/><rect x="2" y="9" width="5" height="5" rx="1.2"/><rect x="9" y="9" width="5" height="5" rx="1.2"/></svg>Create<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></span>
+                      <span class="pf-pill"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M8 5.6v4.8M5.6 8h4.8" stroke-linecap="round"/></svg>Collect<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></span>
+                      <span class="pf-pill"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M8 2l6 3-6 3-6-3z"/><path d="M2 8.6l6 3 6-3M2 11.4l6 3 6-3"/></svg>Library<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></span>
+                      <span class="pf-pill"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v7M5.2 6.8L8 9.6l2.8-2.8M3 12.5h10"/></svg>Save<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></span>
+                      <span class="pf-icon-btn"><svg width="15" height="15" viewBox="0 0 24 24"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.5.5 0 0 0-.61.22L2.74 8.87a.5.5 0 0 0 .12.64l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.12.22.39.3.61.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.25.42.5.42h3.84c.25 0 .46-.18.5-.42l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.23.09.49 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg></span>
+                      <span class="pf-icon-btn"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></span>
+                    </div>
+                  </div>
+
+                  <div class="pf-thumb-preview" data-bubble hidden>
+                    <span class="shot"><span class="scene sc-blue" data-bubble-scene style="--ox:44%;--oy:16%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span>
+                    <span class="cap" data-bubble-cap>Blue-hour-8.jpg</span>
+                  </div>
+
+                  <div class="pf-menu" data-filtermenu hidden>
+                    <span class="pf-menu-item active" data-fitem>Fade</span>
+                    <span class="pf-menu-item" data-fitem>Slide</span>
+                    <span class="pf-menu-item" data-fitem>Blur</span>
+                    <span class="pf-menu-item" data-fitem>Wipe</span>
+                    <span class="pf-menu-item" data-fitem>Ken Burns</span>
+                    <span class="pf-menu-item" data-fitem>Framestore</span>
+                    <span class="pf-menu-item" data-fitem>Manic Miner</span>
+                    <span class="pf-menu-item" data-fitem>Astrophage Bloom</span>
+                    <span class="pf-menu-item" data-fitem>Petrova Burst</span>
+                  </div>
+
+                  <div class="pf-chrome-dock pf-chrome">
+                    <div class="pf-thumbs">
+                      <div class="pf-thumbs-rail" data-strip>
+                  <span class="pf-thumbwrap"><span class="pf-thumb" data-thumb="0"><span class="scene sc-kotor" style="--ox:14%;--oy:18%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb" data-thumb="1"><span class="scene sc-blue" style="--ox:22%;--oy:14%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb portrait" data-thumb="2"><span class="scene sc-lantern" style="--ox:34%;--oy:16%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb" data-thumb="3"><span class="scene sc-ridge" style="--ox:46%;--oy:12%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb cur" data-thumb="4"><span class="scene sc-harbour" style="--ox:52%;--oy:14%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb" data-thumb="5"><span class="scene sc-adriatic" style="--ox:28%;--oy:20%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb portrait" data-thumb="6"><span class="scene sc-kotor" style="--ox:18%;--oy:15%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb" data-thumb="7"><span class="scene sc-blue" style="--ox:40%;--oy:13%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb" data-thumb="8"><span class="scene sc-lantern" style="--ox:24%;--oy:17%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb" data-thumb="9"><span class="scene sc-ridge" style="--ox:50%;--oy:11%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb portrait" data-thumb="10"><span class="scene sc-harbour" style="--ox:30%;--oy:19%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb" data-thumb="11"><span class="scene sc-adriatic" style="--ox:44%;--oy:14%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb" data-thumb="12"><span class="scene sc-kotor" style="--ox:16%;--oy:16%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb" data-thumb="13"><span class="scene sc-blue" style="--ox:38%;--oy:12%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb" data-thumb="14"><span class="scene sc-lantern" style="--ox:26%;--oy:18%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb" data-thumb="15"><span class="scene sc-ridge" style="--ox:48%;--oy:13%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb" data-thumb="16"><span class="scene sc-harbour" style="--ox:22%;--oy:16%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb" data-thumb="17"><span class="scene sc-adriatic" style="--ox:36%;--oy:12%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb portrait" data-thumb="18"><span class="scene sc-blue" style="--ox:30%;--oy:18%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb" data-thumb="19"><span class="scene sc-kotor" style="--ox:42%;--oy:14%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb" data-thumb="20"><span class="scene sc-lantern" style="--ox:20%;--oy:15%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb portrait" data-thumb="21"><span class="scene sc-ridge" style="--ox:52%;--oy:17%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb" data-thumb="22"><span class="scene sc-harbour" style="--ox:34%;--oy:13%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                  <span class="pf-thumbwrap"><span class="pf-thumb" data-thumb="23"><span class="scene sc-adriatic" style="--ox:26%;--oy:19%"><i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i></span></span></span>
+                      </div>
+                    </div>
+                    <div class="pf-bar">
+                      <div class="pf-group">
+                        <span class="pf-btn"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" opacity=".45" d="M5 5.25c0-.69.56-1.25 1.25-1.25S7.5 4.56 7.5 5.25v13.5c0 .69-.56 1.25-1.25 1.25S5 19.44 5 18.75z"></path><path fill="currentColor" d="M19 6.6v10.8c0 1.24-1.37 1.99-2.41 1.32l-8.4-5.4a1.57 1.57 0 0 1 0-2.64l8.4-5.4C17.63 4.61 19 5.36 19 6.6z"></path></svg></span>
+                        <span class="pf-btn"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" opacity=".45" d="M5 5.25c0-.69.56-1.25 1.25-1.25S7.5 4.56 7.5 5.25v13.5c0 .69-.56 1.25-1.25 1.25S5 19.44 5 18.75z"></path><path fill="currentColor" d="M19 6.6v10.8c0 1.24-1.37 1.99-2.41 1.32l-8.4-5.4a1.57 1.57 0 0 1 0-2.64l8.4-5.4C17.63 4.61 19 5.36 19 6.6z"></path></svg>Prev</span>
+                        <span class="pf-play" data-play><span data-play-icon><svg width="15" height="15" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.9v12.2c0 1.16 1.27 1.87 2.26 1.26l9.9-6.1a1.48 1.48 0 0 0 0-2.52l-9.9-6.1C9.27 4.03 8 4.74 8 5.9z"></path></svg></span><span data-play-label>Play</span></span>
+                        <span class="pf-btn">Next<svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" opacity=".45" d="M16.5 5.25c0-.69.56-1.25 1.25-1.25S19 4.56 19 5.25v13.5c0 .69-.56 1.25-1.25 1.25s-1.25-.56-1.25-1.25z"></path><path fill="currentColor" d="M5 6.6v10.8c0 1.24 1.37 1.99 2.41 1.32l8.4-5.4a1.57 1.57 0 0 0 0-2.64l-8.4-5.4C6.37 4.61 5 5.36 5 6.6z"></path></svg></span>
+                        <span class="pf-btn" data-heart><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.1S3.6 15 3.6 8.9c0-3.1 2.2-5.2 4.7-5.2 1.6 0 2.9.8 3.7 2 .8-1.2 2.1-2 3.7-2 2.5 0 4.7 2.1 4.7 5.2 0 6.1-8.4 11.2-8.4 11.2z"></path></svg></span>
+                      </div>
+                      <div class="pf-speed">
+                        <span class="pf-speed-lbl"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="9" r="5.4"/><path d="M8 6.2V9l1.9 1.3M6.2 1.8h3.6"/></svg>Speed</span>
+                        <span class="pf-speed-col">
+                          <span class="pf-range"><span class="track"></span><span class="fill" data-fill style="width:39.6%"></span><span class="knob" data-knob style="left:39.6%"></span></span>
+                          <span class="pf-speed-ends"><span>Faster</span><span>Slower</span></span>
+                        </span>
+                        <span class="pf-speed-val" data-speed>3.0s per image</span>
+                      </div>
+                      <div class="pf-group">
+                        <span class="pf-btn on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3.5 20 6.5 17 9.5"></path><path d="M4 12v-1.5A4 4 0 0 1 8 6.5h11.5"></path><path d="M7 20.5 4 17.5 7 14.5" opacity=".55"></path><path d="M20 12v1.5a4 4 0 0 1-4 4H4.5" opacity=".55"></path></svg>Loop</span>
+                        <span class="pf-btn"><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" opacity=".25" fill="currentColor"></circle><rect x="7.6" y="6.8" width="1.9" height="6.4" rx=".95" fill="currentColor"></rect><rect x="10.7" y="6.8" width="1.9" height="6.4" rx=".95" fill="currentColor"></rect><path fill="currentColor" d="M14 13.5l6.5 2.6-2.9 1.1-1.1 2.9z"></path></svg>Hover</span>
+                        <span class="pf-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5"></path><path d="M4 4l6.2 6.2"></path><path d="M15 20h5v-5" opacity=".55"></path><path d="M20 20l-6.2-6.2" opacity=".55"></path></svg>Fit</span>
+                        <span class="pf-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V6a2 2 0 0 1 2-2h3"></path><path d="M20 9V6a2 2 0 0 0-2-2h-3" opacity=".5"></path><path d="M4 15v3a2 2 0 0 0 2 2h3" opacity=".5"></path><path d="M20 15v3a2 2 0 0 1-2 2h-3"></path></svg>Full screen</span>
+                        <span class="pf-btn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a5 5 0 105-5 5 5 0 00-3.6 1.5L2.5 6"/><path d="M2.2 2.8v3.4h3.4"/></svg></span>
+                      </div>
+                    </div>
+                    <div class="pf-fields">
+                      <span class="pf-field"><span class="pf-field-label">Transition</span>
+                        <span class="pf-select" data-txselect><span class="lead" data-txlead>Fade</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></span></span>
+                      <span class="pf-field"><span class="pf-field-label">Soundtrack</span>
+                        <span class="pf-select"><span class="lead"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M6 12V4l7-1.4V10"/><circle cx="4.4" cy="12" r="1.7"/><circle cx="11.4" cy="10.6" r="1.7"/></svg>None</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></span></span>
+                      <span class="pf-field"><span class="pf-field-label">Filter</span>
+                        <span class="pf-select" data-fselect><span class="lead" data-flead><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2.5 3.5h11l-4.2 5v4l-2.6 1.2V8.5z"/></svg>Local folder (24)</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></span></span>
+                      <span class="pf-field"><span class="pf-field-label">Local</span>
+                        <span class="pf-select"><span class="lead"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2 12.5v-9h4l1.4 1.6H14v7.4z"/></svg>Open folder…</span></span></span>
+                    </div>
+                  </div>
+
+                  <span class="vg-cursor" data-cursor></span>
+                </div>
+              </div>
+      </div>
+    </div>
+  </div>
+</figure>
+<script>
+/* the pf-fit scaler: scale the 1180×760 design to the container's width */
+(function () {
+  function fit() {
+    document.querySelectorAll('.pf-fit').forEach(function (f) {
+      var k = f.clientWidth / parseFloat(f.style.getPropertyValue('--dw'));
+      f.firstElementChild.style.transform = 'scale(' + k + ')';
+    });
+  }
+  fit();
+  addEventListener('resize', fit);
+})();
+</script>
+<script>
+/* ==========================================================================
+   Picfolio — vignette.js · "A minute with the player"
+   Drives the DOM re-creation in #play to the motion brief's beat sheet:
+   rest → Play → the chrome fade → return → scrub (bubble) → jump → heart →
+   ease the speed off → exit, looping seamlessly back through the fade.
+
+   Behavioural facts kept exact (see MOTION-BRIEF.md):
+   · Play⇄Pause is the only label/icon that changes with play state
+   · chrome hides only WHILE PLAYING, after ~2.6s idle; any stir brings it back
+   · keyline: current thumb only; strip nudge-scrolls, never yanks to centre
+   · the hover bubble is neutral (no keyline) and its caption truncates
+   · counter "n / 16"; readout "3.0s per image", counting live on the drag
+   Departures from the beat sheet: on each loop the speed quietly returns to
+   3.0s and the heart clears WHILE THE CHROME IS HIDDEN (invisible), so the
+   cycle can repeat identically without an un-narrated jump.
+
+   prefers-reduced-motion: never boots — the markup is the beat-1 still.
+   IntersectionObserver + visibilitychange stop everything cold off screen.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var root = document.querySelector('[data-vignette]');
+  if (!root || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var $ = function (s) { return root.querySelector(s); };
+  var $$ = function (s) { return [].slice.call(root.querySelectorAll(s)); };
+
+  var layers = $$('[data-layer]');
+  var thumbs = $$('[data-thumb]');
+  var strip = $('[data-strip]');
+  var bubble = $('[data-bubble]');
+  var bubbleScene = $('[data-bubble-scene]');
+  var bubbleCap = $('[data-bubble-cap]');
+  var counter = $('[data-counter]');
+  var info = $('[data-info]');
+  var playBtn = $('[data-play]');
+  var playIcon = $('[data-play-icon]');
+  var playLabel = $('[data-play-label]');
+  var heartBtn = $('[data-heart]');
+  var knob = $('[data-knob]');
+  var fill = $('[data-fill]');
+  var speedVal = $('[data-speed]');
+  var cursor = $('[data-cursor]');
+  var menu = $('[data-filtermenu]');
+  var fitems = $$('[data-fitem]');
+  var txselect = $('[data-txselect]');
+  var txlead = $('[data-txlead]');
+
+  var W = 1180, H = 510;
+
+  /* the 16 images, read straight from the strip so the two never disagree */
+  var NAMES = { 'sc-kotor': 'Kotor-bay', 'sc-blue': 'Blue-hour', 'sc-lantern': 'Lantern-street',
+    'sc-ridge': 'Ridge-line', 'sc-harbour': 'Harbour-lights', 'sc-adriatic': 'Adriatic-morning' };
+  var IMGS = thumbs.map(function (t, i) {
+    var sc = t.querySelector('.scene');
+    var fam = [].filter.call(sc.classList, function (k) { return k.indexOf('sc-') === 0; })[0];
+    return {
+      k: fam, ox: sc.style.getPropertyValue('--ox'), oy: sc.style.getPropertyValue('--oy'),
+      name: NAMES[fam] + '-' + (i + 1) + '.jpg',
+      kb: 38 + ((i * 7) % 15)
+    };
+  });
+
+  /* ---- state -------------------------------------------------------------- */
+  var cur = 4, lit = 0, speed = 3.0, hearted = -1, playing = false;
+  var gen = 0, idleT = 0, advT = 0, railX = 0;
+
+  function sceneHTML(img) {
+    return '<i class="sky"></i><i class="orb"></i><i class="m1"></i><i class="m2"></i><i class="water"></i>';
+  }
+  function setLayerScene(el, img) {
+    el.className = 'scene ' + img.k;
+    el.style.setProperty('--ox', img.ox);
+    el.style.setProperty('--oy', img.oy);
+    el.innerHTML = sceneHTML(img);
+  }
+
+  /* ---- the player's own verbs --------------------------------------------- */
+  function showImage(i) {
+    cur = i;
+    var next = layers[1 - lit];
+    setLayerScene(next, IMGS[i]);
+    /* force a style flush so the crossfade always animates */
+    void next.offsetWidth;
+    next.classList.add('is-lit');
+    layers[lit].classList.remove('is-lit');
+    lit = 1 - lit;
+    counter.textContent = (i + 1) + ' / ' + IMGS.length;
+    info.textContent = IMGS[i].name + ' — 1600×1067 — ' + IMGS[i].kb + ' KB';
+    thumbs.forEach(function (t, n) { t.classList.toggle('cur', n === i); });
+    heartBtn.classList.toggle('lit', hearted === i);
+    nudgeRail(i);
+  }
+
+  /* ► the strip only nudge-scrolls when the current thumb would leave view */
+  function nudgeRail(i) {
+    var t = thumbs[i].parentElement;
+    var left = t.offsetLeft + railX, right = left + t.offsetWidth;
+    var pad = 16, view = W - 32;
+    if (right > view - pad) railX -= right - (view - pad);
+    else if (left < pad) railX += pad - left;
+    else return;
+    strip.style.transform = 'translateX(' + railX + 'px)';
+  }
+
+  function setPlaying(on) {
+    playing = on;
+    playLabel.textContent = on ? 'Pause' : 'Play';
+    playIcon.innerHTML = on
+      ? '<svg width="15" height="15" viewBox="0 0 24 24"><rect x="5.6" y="4.5" width="4.4" height="15" rx="1.7" fill="currentColor"></rect><rect x="14" y="4.5" width="4.4" height="15" rx="1.7" fill="currentColor" opacity=".65"></rect></svg>'
+      : '<svg width="15" height="15" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.9v12.2c0 1.16 1.27 1.87 2.26 1.26l9.9-6.1a1.48 1.48 0 0 0 0-2.52l-9.9-6.1C9.27 4.03 8 4.74 8 5.9z"></path></svg>';
+    clearTimeout(advT);
+    if (on) scheduleAdvance();
+    else chromeOn();                      /* ► paused chrome never hides */
+  }
+  function scheduleAdvance() {
+    clearTimeout(advT);
+    advT = setTimeout(function () {
+      if (!playing) return;
+      showImage((cur + 1) % IMGS.length);
+      scheduleAdvance();
+    }, speed * 1000);
+  }
+
+  /* ► chrome auto-hides only while playing, after ~2.6s of an idle cursor */
+  function chromeOn() { root.removeAttribute('data-chrome'); }
+  function chromeOff() { root.setAttribute('data-chrome', 'off'); }
+  function activity() {
+    chromeOn();
+    clearTimeout(idleT);
+    if (playing) idleT = setTimeout(chromeOff, 2600);
+  }
+
+  function setSpeed(s) {
+    s = Math.max(1, Math.min(10, s));           /* ► clamp: the knob can never leave the track */
+    speed = s;
+    var pct = 24 + (s - 1) / (10 - 1) * (94 - 24);
+    pct = Math.max(0, Math.min(94, pct));
+    knob.style.left = pct + '%';
+    fill.style.width = pct + '%';
+    speedVal.textContent = s.toFixed(1) + 's per image';
+  }
+
+  /* ► running commentary + run progress — posted up to the host page */
+  function say(text, prog) {
+    try { parent.postMessage({ pfVignette: true, text: text, prog: prog }, '*'); } catch (e) {}
+  }
+  function mark(prog, snap) {
+    try { parent.postMessage({ pfVignette: true, prog: prog, snap: !!snap }, '*'); } catch (e) {}
+  }
+
+  /* ---- the cursor ---------------------------------------------------------- */
+  function centerOf(el, dx, dy) {
+    var r = el.getBoundingClientRect(), p = root.getBoundingClientRect();
+    var k = p.width / W;
+    return { x: (r.left - p.left + r.width / 2) / k + (dx || 0), y: (r.top - p.top + r.height / 2) / k + (dy || 0) };
+  }
+  function placeCursor(x, y) { cursor.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }
+  var curPos = { x: W + 40, y: H - 60 };
+  function moveCursor(x, y, ms, g, quiet) {
+    if (!quiet) activity();                /* ► cursor motion is activity — unless the beat wants the chrome to stay away */
+    cursor.style.transitionDuration = ms + 'ms, .5s';
+    placeCursor(x, y);
+    curPos = { x: x, y: y };
+    return wait(ms + 40, g);
+  }
+  function press() {
+    var r = document.createElement('span');
+    r.className = 'vg-ripple';
+    r.style.left = curPos.x + 'px'; r.style.top = curPos.y + 'px';
+    root.appendChild(r);
+    setTimeout(function () { r.remove(); }, 600);
+  }
+
+  /* ---- abortable time ------------------------------------------------------ */
+  function wait(ms, g) {
+    return new Promise(function (res, rej) {
+      setTimeout(function () { g === gen ? res() : rej('stale'); }, ms);
+    });
+  }
+
+  /* ---- the choreography: six named chapters, seekable ---------------------
+     Each beat declares the state it starts FROM (setup applies it instantly on
+     a jump) and posts {beat, dur} up to the host page's chapter timeline. The
+     host can command {pfCmd:'goto'|'pause'} — hover pauses, click jumps. */
+  function sendBeat(i) {
+    try { parent.postMessage({ pfVignette: true, beat: i, dur: BEATS[i].dur, label: BEATS[i].label }, '*'); } catch (e) {}
+  }
+
+  var BEATS = [
+    { label: 'Press Play', dur: 7000, run: function (g) {
+        say('At rest \u2014 the show opens paused on image 5 of 24.');
+        cursor.style.transitionDuration = '0ms, .5s';
+        curPos = { x: W / 2 + 120, y: H - 190 };
+        placeCursor(curPos.x, curPos.y);
+        cursor.style.opacity = '1';
+        return wait(900, g)
+          .then(function () { var p = centerOf(playBtn, 4, -2); return moveCursor(p.x, p.y, 1800, g); })
+          .then(function () { return wait(500, g); })
+          .then(function () { press(); playBtn.classList.add('is-press'); return wait(140, g); })
+          .then(function () {
+            playBtn.classList.remove('is-press');
+            setPlaying(true);
+            showImage((cur + 1) % IMGS.length);
+            activity();
+            say('Play \u2014 the button swaps to Pause and images crossfade every 3 seconds.');
+            return wait(3200, g);
+          });
+      } },
+    { label: 'Hands off', dur: 6400, run: function (g) {
+        say('Hands off \u2014 the controls tuck away and the photos own the screen.');
+        clearTimeout(idleT);
+        chromeOff();
+        return wait(2 * speed * 1000 + 400, g);
+      } },
+    { label: 'Scrub, drag & jump', dur: 12400, run: function (g) {
+        cursor.style.opacity = '1';
+        activity();
+        clearTimeout(advT);   /* ► hold the show while working the strip — no keyline/rail jumps mid-drag */
+        say('A nudge of the mouse and the controls return.');
+        return wait(2600, g)
+          .then(function () { say('Scrubbing the strip \u2014 hover any thumbnail for an instant preview.'); return hoverThumb(9, 1400, g); })
+          .then(function () { return wait(1300, g); })
+          .then(function () {
+            say('\u2026or click and drag the strip to skim all 24 images.');
+            bubble.hidden = true;
+            thumbs[9].classList.remove('hov');
+            return dragStrip(340, 1400, g);
+          })
+          .then(function () { return wait(900, g); })
+          .then(function () { return hoverThumb(10, 900, g); })
+          .then(function () { return wait(1100, g); })
+          .then(function () {
+            press();
+            thumbs[10].classList.remove('hov');
+            showImage(10);
+            scheduleAdvance();   /* ► the show resumes from the jumped-to image */
+            activity();
+            say('Click a thumbnail to jump straight to it \u2014 the counter follows.');
+            return wait(2600, g);
+          })
+          .then(function () { bubble.hidden = true; return wait(100, g); });
+      } },
+    { label: 'Favourite', dur: 3300, run: function (g) {
+        var p = centerOf(heartBtn, 0, -1);
+        return moveCursor(p.x, p.y, 1400, g)
+          .then(function () {
+            press();
+            hearted = cur;
+            heartBtn.classList.add('lit');
+            activity();
+            say('Heart the images you love \u2014 favourites replay as a show of their own.');
+            return wait(1800, g);
+          });
+      } },
+    { label: 'Set the pace', dur: 5600, run: function (g) {
+        var p = centerOf(knob);
+        return moveCursor(p.x, p.y, 1200, g)
+          .then(function () {
+            say('Easing the pace \u2014 the speed slider drags from 3 to 5 seconds per image.');
+            return dragSpeed(3.0, 5.0, 1800, g);
+          })
+          .then(function () { return wait(2600, g); });
+      } },
+    { label: 'Choose a transition', dur: 23300, run: function (g) {
+        say('Choose a transition \u2014 fade, slide, blur, wipe, Ken Burns, and a shelf of retro effects.');
+        var p = centerOf(txselect, 0, -2);
+        return moveCursor(p.x, p.y, 1400, g)
+          .then(function () { return wait(400, g); })
+          .then(function () { press(); openFilterMenu(); return wait(900, g); })
+          .then(function () { return hoverFilterItem(1, g); })
+          .then(function () { return wait(500, g); })
+          .then(function () {
+            press();
+            applyTransition('slide', 'Slide', 1);
+            say('Slide \u2014 each new image pushes the last one out.');
+            /* ► the controls tuck away at once so the transition plays clean */
+            clearTimeout(idleT); chromeOff();
+            return wait(3800, g);
+          })
+          .then(function () {
+            /* back to the field for a second pick */
+            var p2 = centerOf(txselect, 0, -2);
+            return moveCursor(p2.x, p2.y, 1000, g);
+          })
+          .then(function () { return wait(400, g); })
+          .then(function () { press(); openFilterMenu(); return wait(800, g); })
+          .then(function () { return hoverFilterItem(4, g); })
+          .then(function () { return wait(600, g); })
+          .then(function () {
+            press();
+            applyTransition('kb', 'Ken Burns', 4);
+            /* ► start Ken Burns on a fresh image, at an image boundary — no
+               mid-frame restyle of the slide that's already on screen */
+            clearTimeout(advT);
+            showImage((cur + 1) % IMGS.length);
+            scheduleAdvance();
+            say('Ken Burns \u2014 now every image drifts gently as it plays.');
+            clearTimeout(idleT); chromeOff();
+            return wait(5000, g);
+          })
+          .then(function () {
+            say('The controls tuck away \u2014 and the demo loops from the top.');
+            cursor.style.opacity = '0';
+            return moveCursor(curPos.x + 40, curPos.y - 30, 900, g, true);
+          })
+          .then(function () { return wait(2600, g); })
+          .then(function () { return wait(2000, g); })
+          .then(function () {
+            /* under cover of the fade, quietly reset for an identical next pass */
+            clearTransition();
+            hearted = -1;
+            heartBtn.classList.remove('lit');
+            setSpeed(3.0);
+            clearTimeout(advT); scheduleAdvance();
+            curPos = { x: W - 200, y: H - 200 };
+            cursor.style.transitionDuration = '0ms, .5s';
+            placeCursor(curPos.x, curPos.y);
+            return wait(1200, g);
+          });
+      } }
+  ];
+
+  /* ► click-drag the strip: the rail follows the cursor, clipped as ever */
+  function dragStrip(dpx, ms, g) {
+    press();
+    activity();
+    var x0 = railX, c0 = { x: curPos.x, y: curPos.y };
+    var t0 = performance.now();
+    strip.style.transition = 'none';
+    return new Promise(function (res, rej) {
+      (function step() {
+        if (g !== gen) { strip.style.transition = ''; return rej('stale'); }
+        var t = Math.max(0, Math.min(1, (performance.now() - t0) / ms));
+        var e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        railX = x0 - dpx * e;
+        strip.style.transform = 'translateX(' + railX + 'px)';
+        cursor.style.transitionDuration = '0ms, .5s';
+        placeCursor(c0.x - dpx * e, c0.y);
+        curPos = { x: c0.x - dpx * e, y: c0.y };
+        if (t < 1) requestAnimationFrame(step);
+        else { strip.style.transition = ''; activity(); res(); }
+      })();
+    });
+  }
+
+  /* ► the transition menu: opens above the Transition field, design-space coords */
+  function openFilterMenu() {
+    var pr = root.getBoundingClientRect(), k = pr.width / W;
+    var fr = txselect.getBoundingClientRect();
+    var left = (fr.left - pr.left) / k;
+    menu.style.left = Math.max(12, Math.min(W - 202, left)) + 'px';
+    menu.style.bottom = (H - (fr.top - pr.top) / k + 8) + 'px';
+    menu.hidden = false;
+    activity();
+  }
+  function hoverFilterItem(i, g) {
+    var p = centerOf(fitems[i], 0, 0);
+    return moveCursor(p.x, p.y, 900, g).then(function () {
+      fitems.forEach(function (it, n) { it.classList.toggle('hov', n === i); });
+      activity();
+    });
+  }
+  function applyTransition(mode, label, idx) {
+    fitems.forEach(function (it, n) {
+      it.classList.toggle('active', n === idx);
+      it.classList.remove('hov');
+    });
+    menu.hidden = true;
+    txlead.textContent = label;
+    root.setAttribute('data-tx', mode);
+  }
+  function clearTransition() {
+    fitems.forEach(function (it, n) { it.classList.toggle('active', n === 0); it.classList.remove('hov'); });
+    menu.hidden = true;
+    txlead.textContent = 'Fade';
+    root.removeAttribute('data-tx');
+  }
+
+  /* apply, instantly, the state a beat starts from (for click-to-jump) */
+  function setup(i) {
+    reset();
+    if (i >= 1) {
+      setPlaying(true);
+      showImage(5);
+      cursor.style.opacity = '1';
+      curPos = { x: centerOf(playBtn).x, y: centerOf(playBtn).y };
+      cursor.style.transitionDuration = '0ms, .5s';
+      placeCursor(curPos.x, curPos.y);
+    }
+    if (i === 2) { curPos = { x: W - 200, y: H - 200 }; placeCursor(curPos.x, curPos.y); clearTimeout(idleT); chromeOff(); cursor.style.opacity = '0'; }
+    if (i >= 3) { showImage(10); chromeOn(); activity(); }
+    if (i >= 4) {
+      hearted = 10; heartBtn.classList.add('lit');
+      var p = centerOf(heartBtn, 0, -1);
+      curPos = p; placeCursor(p.x, p.y);
+    }
+    if (i === 5) { setSpeed(5.0); var kp = centerOf(knob); curPos = kp; placeCursor(kp.x, kp.y); }
+  }
+
+  function runFrom(i) {
+    var g = ++gen;
+    setup(i);
+    var chain = Promise.resolve();
+    BEATS.slice(i).forEach(function (beat, n) {
+      chain = chain.then(function () { sendBeat(i + n); return beat.run(g); });
+    });
+    chain
+      .then(function () { if (g === gen) runFrom(0); })
+      .catch(function (e) { if (e !== 'stale') throw e; });
+  }
+
+  function hoverThumb(i, ms, g) {
+    var p = centerOf(thumbs[i], 0, 6);
+    return moveCursor(p.x, p.y, ms, g).then(function () {
+      thumbs.forEach(function (t, n) { t.classList.toggle('hov', n === i); });
+      /* ► the bubble is neutral — image + caption, never a keyline */
+      setLayerSceneBubble(IMGS[i]);
+      bubbleCap.textContent = IMGS[i].name;
+      var t = thumbs[i].parentElement;
+      var pr = root.getBoundingClientRect(), k = pr.width / W;
+      var tr = thumbs[i].getBoundingClientRect();
+      var cx = (tr.left - pr.left + tr.width / 2) / k;
+      var bw = 178;
+      bubble.style.left = Math.max(12, Math.min(W - bw - 12, cx - bw / 2)) + 'px';
+      bubble.style.bottom = (H - ((tr.top - pr.top) / k) + 10) + 'px';
+      bubble.hidden = false;
+      activity();
+    });
+  }
+  function setLayerSceneBubble(img) {
+    bubbleScene.className = 'scene ' + img.k;
+    bubbleScene.style.setProperty('--ox', img.ox);
+    bubbleScene.style.setProperty('--oy', img.oy);
+  }
+
+  function dragSpeed(from, to, ms, g) {
+    press();
+    activity();
+    var t0 = performance.now();
+    return new Promise(function (res, rej) {
+      (function step() {
+        if (g !== gen) return rej('stale');
+        /* ► elapsed from the SAME clock as t0 — the rAF timestamp can lag
+           performance.now() by seconds in an embedded iframe, sending t
+           negative, e explosive, and the loop eternal */
+        var t = Math.max(0, Math.min(1, (performance.now() - t0) / ms));
+        var e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        setSpeed(from + (to - from) * e);
+        var p = centerOf(knob);
+        cursor.style.transitionDuration = '0ms, .5s';
+        placeCursor(p.x, p.y);
+        curPos = p;
+        if (t < 1) requestAnimationFrame(step);
+        else { clearTimeout(advT); scheduleAdvance(); res(); }
+      })();
+    });
+  }
+
+  /* ---- run control ---------------------------------------------------------- */
+  function start() { runFrom(0); }
+  function stop() {
+    gen++;
+    clearTimeout(advT); clearTimeout(idleT);
+    playing = false;
+  }
+  function reset() {
+    root.classList.remove('is-asleep');
+    clearTransition();
+    playing = false; hearted = -1; railX = 0; speed = 3.0;
+    strip.style.transform = '';
+    bubble.hidden = true;
+    heartBtn.classList.remove('lit');
+    thumbs.forEach(function (t, n) { t.classList.toggle('cur', n === 4); t.classList.remove('hov'); });
+    setSpeed(3.0);
+    setPlayingSilently();
+    chromeOn();
+    cur = 4;
+    counter.textContent = '5 / 24';
+    info.textContent = IMGS[4].name + ' — 1600×1067 — ' + IMGS[4].kb + ' KB';
+    setLayerScene(layers[lit], IMGS[4]);
+    layers[lit].classList.add('is-lit');            /* setLayerScene resets className */
+    layers[1 - lit].classList.remove('is-lit');
+    cursor.style.opacity = '0';
+    curPos = { x: W + 40, y: H - 60 };
+    cursor.style.transitionDuration = '0ms, 0s';
+    placeCursor(curPos.x, curPos.y);
+  }
+  function setPlayingSilently() {
+    playLabel.textContent = 'Play';
+    playIcon.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.9v12.2c0 1.16 1.27 1.87 2.26 1.26l9.9-6.1a1.48 1.48 0 0 0 0-2.52l-9.9-6.1C9.27 4.03 8 4.74 8 5.9z"></path></svg>';
+  }
+
+  /* host commands: hover pauses, click jumps to a chapter */
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || !d.pfCmd) return;
+    if (d.pfCmd === 'pause') { gen++; clearTimeout(advT); clearTimeout(idleT); }
+    else if (d.pfCmd === 'goto' && onScreen && !document.hidden) { runFrom(Math.max(0, Math.min(BEATS.length - 1, d.beat | 0))); wasRunning = true; }
+  });
+
+  var onScreen = false, wasRunning = false;
+  function sync() {
+    var run = onScreen && !document.hidden;
+    if (run === wasRunning) return;
+    wasRunning = run;
+    if (run) start();
+    else { stop(); root.classList.add('is-asleep'); }
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) {
+      var was = onScreen;
+      onScreen = e[0].isIntersecting;
+      if (onScreen !== was) sync();
+    }, { rootMargin: '60px', threshold: 0.15 }).observe(root);
+  } else { onScreen = true; sync(); }
+  document.addEventListener('visibilitychange', sync);
+})();
+
+</script>
+</body>
+</html>

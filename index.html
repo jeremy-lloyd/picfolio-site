@@ -3,47 +3,678 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Picfolio — coming soon</title>
-<meta name="description" content="Picfolio turns any web page, or any folder on your computer, into a beautiful full-screen slideshow. Coming soon to the Chrome Web Store.">
-<meta name="robots" content="noindex">
+<title>Picfolio — every page is a gallery</title>
+<meta name="description" content="Play any web page's images as a full-screen slideshow, and keep what you find: slideshows, contact sheets, moodboards, scrapbooks. Private by design. £29 once.">
 <link rel="canonical" href="https://picfolio.co.uk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Picfolio">
+<meta property="og:title" content="Picfolio — every page is a gallery">
+<meta property="og:description" content="Play any web page's images as a beautiful full-screen slideshow, and keep what you find. Private by design. £29 once.">
+<meta property="og:url" content="https://picfolio.co.uk/">
+<meta property="og:image" content="https://picfolio.co.uk/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Picfolio — every page is a gallery">
+<meta name="twitter:description" content="Play any web page's images as a beautiful full-screen slideshow, and keep what you find. Private by design. £29 once.">
+<meta name="twitter:image" content="https://picfolio.co.uk/assets/og.png">
 <link rel="icon" type="image/svg+xml" href="assets/picfolio-solid-roundel-new.svg">
 <link rel="icon" type="image/png" sizes="128x128" href="assets/icon128.png">
-<style>
-  /* Self-contained on purpose: the holding page must never drift with site.css. */
-  * { margin: 0; box-sizing: border-box; }
-  body {
-    min-height: 100vh; display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(120% 90% at 50% 0%, #101528 0%, #0b0d18 45%, #050508 100%);
-    color: #e6e8f2; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    padding: 24px; text-align: center;
+<link rel="apple-touch-icon" href="assets/icon128.png">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+  /* The launch flag — flipping these two lines is the ONLY launch-day edit. */
+  const LAUNCH = true;
+  const STORE_URL = "https://chromewebstore.google.com/detail/lljailbpaafecmhmjoihmepnafbdemfd";
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://picfolio.co.uk/#org",
+   "name": "Picfolio",
+   "url": "https://picfolio.co.uk/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://picfolio.co.uk/assets/icon128.png"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "hello@picfolio.co.uk",
+    "url": "https://picfolio.co.uk/support.html"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://picfolio.co.uk/#website",
+   "url": "https://picfolio.co.uk/",
+   "name": "Picfolio",
+   "publisher": {
+    "@id": "https://picfolio.co.uk/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://picfolio.co.uk/#webpage",
+   "url": "https://picfolio.co.uk/",
+   "name": "Picfolio — every page is a gallery",
+   "isPartOf": {
+    "@id": "https://picfolio.co.uk/#website"
+   },
+   "about": {
+    "@id": "https://picfolio.co.uk/#app"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://picfolio.co.uk/#app",
+   "name": "Picfolio",
+   "description": "A Chrome extension that turns the images on any web page — or in any folder on your computer — into a full-screen slideshow, and keeps what you find as slideshows, contact sheets, moodboards and scrapbooks. Everything stays on your machine.",
+   "url": "https://picfolio.co.uk/",
+   "image": "https://picfolio.co.uk/assets/og.png",
+   "applicationCategory": "BrowserApplication",
+   "applicationSubCategory": "Browser extension",
+   "operatingSystem": "Any (Google Chrome, desktop)",
+   "browserRequirements": "Requires Google Chrome",
+   "publisher": {
+    "@id": "https://picfolio.co.uk/#org"
+   },
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Free",
+     "price": "0",
+     "priceCurrency": "GBP",
+     "description": "The whole player, forever: play any web page or local folder, every transition, all filters, favourites, collecting and image downloads."
+    },
+    {
+     "@type": "Offer",
+     "name": "Picfolio Pro",
+     "price": "29",
+     "priceCurrency": "GBP",
+     "description": "One payment, no subscription. Save slideshows, contact sheets, moodboards and scrapbooks; print and export to PDF; share slideshows as one portable file. 14-day free trial, no card."
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://picfolio.co.uk/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is £29 really the whole price?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes — Picfolio Pro is £29, one payment, no subscription. The 14-day trial gives you everything Pro does. No card. The trial starts only when you first save something you've made."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What's free, forever?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The whole player: every transition, all filters, favourites, the collection and image downloads. Playing never costs anything — Pro is only for saving what you make: slideshows, contact sheets, moodboards and scrapbooks."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens when the trial ends?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Everything you saved during the trial is still yours — it stays in your Library and keeps working. Saving anything new needs Picfolio Pro."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where do my images and library live?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On your machine. No accounts, no servers, no analytics, no tracking. Your Library lives in your browser's extension storage, and you can back the whole thing up to a single file and restore it anywhere."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work offline, with my own folders?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Point Picfolio at any folder on your computer and it plays fully offline — the images are read in place and never uploaded. Exported slideshows are one self-contained file that plays on any computer with a double-click."
+     }
+    }
+   ]
   }
-  main { max-width: 520px; }
-  .roundel { width: 84px; height: 84px; margin-bottom: 26px; }
-  h1 { font-size: 40px; font-weight: 800; letter-spacing: -.01em; }
-  .tag { margin-top: 12px; font-size: 19px; color: #8fcdbd; font-weight: 600; }
-  .sub { margin-top: 22px; font-size: 15px; line-height: 1.65; color: #9aa0bf; }
-  .pill {
-    display: inline-block; margin-top: 30px; padding: 11px 24px; border-radius: 999px;
-    background: rgba(143,205,189,.14); border: 1px solid rgba(143,205,189,.4);
-    color: #8fcdbd; font-size: 13.5px; font-weight: 700; letter-spacing: .02em;
-  }
-  footer { margin-top: 54px; font-size: 12.5px; color: #7d82a0; }
-  footer a { color: #9aa0bf; text-decoration: none; border-bottom: 1px solid rgba(154,160,191,.35); }
-  footer a:hover, footer a:focus-visible { color: #8fcdbd; border-color: #8fcdbd; }
-  footer span { margin: 0 7px; opacity: .5; }
-</style>
+ ]
+}
+</script>
 </head>
 <body>
-<main>
-  <img class="roundel" src="assets/picfolio-solid-roundel-new.svg" alt="">
-  <h1>Picfolio</h1>
-  <p class="tag">Every page is a gallery.</p>
-  <p class="sub">A Chrome extension that turns any web page — or any folder on your computer — into a beautiful full-screen slideshow, then helps you keep what you find. Nothing ever leaves your machine.</p>
-  <p class="pill">Coming soon to the Chrome Web Store</p>
-  <footer>
-    © Picfolio 2026 <span>·</span> <a href="privacy.html">Privacy</a> <span>·</span> <a href="support.html">Support</a>
-  </footer>
+<a class="s-skip" href="#main">Skip to content</a>
+
+<header class="s-header" id="siteHeader">
+  <div class="s-header-in">
+  <a class="s-brand" href="./"><img src="assets/picfolio-solid-roundel-new.svg" alt="" width="26" height="26">Picfolio</a>
+  <input type="checkbox" id="navCheck" class="s-nav-check" aria-label="Menu">
+  <label for="navCheck" class="s-nav-burger" aria-label="Menu"><span></span><span></span><span></span></label>
+  <nav class="s-nav" aria-label="Site">
+    <div class="s-nav-drop">
+      <a href="#play" aria-haspopup="true">Features<svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></a>
+      <div class="s-nav-menu">
+        <a href="#play">The player</a>
+        <a href="#collect">Collect as you go</a>
+        <a href="#keep-slideshows">Slideshows</a>
+        <a href="#keep-sheets">Contact sheets</a>
+        <a href="#keep-moodboards">Moodboards</a>
+        <a href="#keep-scrapbooks">Scrapbooks</a>
+        <a href="#library">Your Library</a>
+        <a href="#export">Share as one file</a>
+        <a href="#privacy">Private by design</a>
+      </div>
+    </div>
+    <a href="#pricing">Pricing</a>
+    <a href="support.html">Support</a>
+  </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section id="hero" class="s-hero">
+  <div class="s-hero-copy">
+    <div class="s-hero-text">
+      <p class="s-kicker" style="margin-bottom:18px;">Chrome extension</p>
+      <h1>Turn the images on any web page, or in any folder, into an instant slideshow.</h1>
+      <p class="s-lede" style="text-wrap:pretty;">Picfolio gathers the images from the page you’re viewing — or a folder on your computer — and plays them full-screen. Download the ones you love, save the show, or turn the set into a contact sheet, moodboard or scrapbook. Everything stays on your computer.</p>
+      <div class="s-hero-cta">
+        <a class="s-cta js-store-cta">Coming soon to the Chrome Web Store</a>
+        <span class="s-cta-note js-store-note">In closed beta — launching soon.</span>
+      </div>
+    </div>
+    <div class="s-hero-frags" id="heroFrags" aria-hidden="true">
+      <div class="s-hf s-hf-bar" id="hfBar">
+        <span class="navi">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8h-11M7 3.5L2.5 8 7 12.5"/></svg>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".4"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8A5.5 5.5 0 1 1 12 4.2M13.5 1.8v3h-3"/></svg>
+        </span>
+        <span class="url"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2.5 4.5h6M11.5 4.5h2M2.5 11.5h2M7.5 11.5h6"/><circle cx="9.5" cy="4.5" r="1.6"/><circle cx="5.5" cy="11.5" r="1.6"/></svg>gallery-of-light.com<svg class="star" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg></span>
+        <span class="ext"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M6.2 2.9a1.4 1.4 0 0 1 2.8 0c0 .3-.1.5-.2.7h2.7a1 1 0 0 1 1 1v2.6c.2-.1.5-.2.8-.2a1.4 1.4 0 0 1 0 2.8c-.3 0-.6-.1-.8-.2v2.9a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V9.6c.2.1.5.2.8.2a1.4 1.4 0 0 0 0-2.8c-.3 0-.6.1-.8.2V4.6a1 1 0 0 1 1-1h2.9c-.1-.2-.2-.4-.2-.7z"/></svg></span>
+        <span class="icon" id="hfIcon"><img src="assets/picfolio-solid-roundel-new.svg" alt="" width="20" height="20"><i class="pulse" id="hfPulse"></i></span>
+        <span class="kebab"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="3" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="8" cy="13" r="1.2"/></svg></span>
+      </div>
+      <div class="s-hf s-hf-view" id="hfView">
+        <div class="pg">
+          <div class="pg-mast"><span class="t">Gallery of Light</span><span class="l"></span><span class="l"></span><span class="l"></span></div>
+          <p class="pg-h">The week in pictures</p>
+          <span class="pg-line"></span>
+          <span class="pg-line short"></span>
+          <div class="pg-grid">
+            <img src="assets/scenes/scene-5.jpg" alt="">
+            <img src="assets/scenes/scene-8.jpg" alt="">
+            <img src="assets/scenes/scene-1.jpg" alt="">
+            <img src="assets/scenes/scene-4.jpg" alt="">
+            <img src="assets/scenes/scene-6.jpg" alt="">
+            <img src="assets/scenes/scene-2.jpg" alt="">
+          </div>
+        </div>
+        <div class="plyr" id="hfPlayer">
+          <img src="assets/scenes/scene-5.jpg" alt="" class="lit" data-hfimg="0">
+          <img src="assets/scenes/scene-8.jpg" alt="" data-hfimg="1">
+          <img src="assets/scenes/scene-1.jpg" alt="" data-hfimg="2">
+          <img src="assets/scenes/scene-4.jpg" alt="" data-hfimg="3">
+          <img src="assets/scenes/scene-6.jpg" alt="" data-hfimg="4">
+          <img src="assets/scenes/scene-2.jpg" alt="" data-hfimg="5">
+          <div class="topbar">
+            <span class="brand"><img src="assets/picfolio-solid-roundel-new.svg" alt="" width="14" height="14">Picfolio</span>
+            <span class="ctr" id="hfCtr">1 / 24</span>
+          </div>
+          <div class="bottom">
+            <div class="strip" id="hfStrip">
+              <img src="assets/scenes/scene-5.jpg" alt="" class="on" data-hfthumb="0">
+              <img src="assets/scenes/scene-8.jpg" alt="" data-hfthumb="1">
+              <img src="assets/scenes/scene-1.jpg" alt="" data-hfthumb="2">
+              <img src="assets/scenes/scene-4.jpg" alt="" data-hfthumb="3">
+              <img src="assets/scenes/scene-6.jpg" alt="" data-hfthumb="4">
+              <img src="assets/scenes/scene-2.jpg" alt="" data-hfthumb="5">
+            </div>
+            <div class="transport"><span class="pp"><svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Play</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="s-hf-progress" id="hfProgress"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE PLAYER ================= -->
+<section id="play" class="s-section s-stack s-alt-navy">
+  <div class="s-wrap">
+    <div class="s-play-copy">
+      <p class="s-kicker">The player</p>
+      <h2 class="s-h2">Play images from anywhere.</h2>
+      <p class="s-lede" style="max-width:none;">Create a slideshow from images on any web page or any folder on your computer.</p>
+    </div>
+
+    <div class="s-vignette-frame" aria-hidden="true">
+      <iframe src="assets/player-vignette.html" title="Picfolio player demonstration" loading="lazy" scrolling="no" frameborder="0"></iframe>
+    </div>
+    <div class="s-play-still" aria-hidden="true">
+      <img class="bg" src="assets/scenes/scene-4.jpg" alt="" loading="lazy">
+      <div class="tb"><span class="brand"><img src="assets/picfolio-solid-roundel-new.svg" alt="" width="14" height="14">Picfolio</span><span class="ctr">4 / 24</span></div>
+      <div class="bt">
+        <div class="strip">
+          <img src="assets/scenes/scene-5.jpg" alt="" loading="lazy">
+          <img src="assets/scenes/scene-8.jpg" alt="" loading="lazy">
+          <img src="assets/scenes/scene-1.jpg" alt="" loading="lazy">
+          <img class="on" src="assets/scenes/scene-4.jpg" alt="" loading="lazy">
+          <img src="assets/scenes/scene-6.jpg" alt="" loading="lazy">
+        </div>
+        <div class="tr">
+          <span class="pill play"><svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"></path></svg>Play</span>
+          <span class="pill">3.0s per image</span>
+          <span class="pill heart"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.1S3.6 15 3.6 8.9c0-3.1 2.2-5.2 4.7-5.2 1.6 0 2.9.8 3.7 2 .8-1.2 2.1-2 3.7-2 2.5 0 4.7 2.1 4.7 5.2 0 6.1-8.4 11.2-8.4 11.2z"></path></svg></span>
+        </div>
+      </div>
+    </div>
+  <div class="s-vig-timeline" id="vigTimeline" aria-label="Demo chapters">
+    <button type="button" class="s-vig-seg" data-beat="0" style="flex-grow:70;"><span class="bar"><i></i></span><span class="lbl">Press Play</span></button>
+    <button type="button" class="s-vig-seg" data-beat="1" style="flex-grow:64;"><span class="bar"><i></i></span><span class="lbl">Hands off</span></button>
+    <button type="button" class="s-vig-seg" data-beat="2" style="flex-grow:124;"><span class="bar"><i></i></span><span class="lbl">Scrub, drag &amp; jump</span></button>
+    <button type="button" class="s-vig-seg" data-beat="3" style="flex-grow:33;"><span class="bar"><i></i></span><span class="lbl">Favourite</span></button>
+    <button type="button" class="s-vig-seg" data-beat="4" style="flex-grow:56;"><span class="bar"><i></i></span><span class="lbl">Set the pace</span></button>
+    <button type="button" class="s-vig-seg" data-beat="5" style="flex-grow:233;"><span class="bar"><i></i></span><span class="lbl">Choose a transition</span></button>
+  </div>
+  <p class="s-hero-caption" id="playerCommentary" style="margin-top:12px;">The player — set the pace, loop and shuffle, add a soundtrack, heart favourites as you watch, scrub with hover previews.</p>
+  </div>
+</section>
+
+<!-- ================= THE COLLECTION ================= -->
+<section id="collect" class="s-section s-stack s-alt-ink">
+  <div class="s-wrap">
+    <div class="s-collect-grid">
+      <div>
+        <p class="s-kicker">Collect as you go</p>
+        <h2 class="s-h2">Gather images from every page you visit.</h2>
+        <p class="s-lede">Collect any image as you browse and it joins your collection — one running set that follows you across tabs, sites and restarts. When you're done browsing, play the whole collection as a slideshow, save it as a zip, or turn it into a moodboard or scrapbook.</p>
+      </div>
+      <div class="s-collect-vig" id="collectVig" aria-hidden="true">
+        <div class="s-cwin">
+          <div class="s-cplayer">
+            <div class="s-cbar">
+              <span class="brand"><img src="assets/picfolio-solid-roundel-new.svg" alt="" width="16" height="16">Picfolio<span class="pos" id="colPos">12 / 165</span></span>
+              <span class="grp">
+                <span class="s-cpill ghost">Create</span>
+                <span class="s-cpill" id="colBtn"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="2.5" width="11" height="11" rx="2"></rect><path d="M8 5.5v5M5.5 8h5"></path></svg>Collect</span>
+                <span class="s-cpill ghost">Library</span>
+                <span class="s-cpill ghost">Save</span>
+              </span>
+            </div>
+            <div class="s-cstage">
+              <img id="colImgA" class="lit" src="assets/scenes/scene-5.jpg" alt="" loading="lazy">
+              <img id="colImgB" src="assets/scenes/scene-8.jpg" alt="" loading="lazy">
+              <div class="s-cmenu" id="colMenu" hidden>
+                <p class="lead">Collect images as you browse.</p>
+                <span class="item" id="colItem1"><span>+ Collect the current image</span><kbd>C</kbd></span>
+                <span class="item" id="colItem2"><span>Collect all playing images</span><em>165 images</em></span>
+                <span class="item"><span>Choose images to collect…</span></span>
+              </div>
+              <span class="s-ctoast" id="colToast">Added to your collection</span>
+            </div>
+          </div>
+          <p class="s-cfoot">One collection — kept across tabs, sites and restarts</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE FOUR KEEPS ================= -->
+<section id="keeps" class="s-section s-stack s-alt-slate">
+  <div class="s-wrap">
+    <div class="s-keeps-intro">
+      <p class="s-kicker">Make it yours</p>
+      <h2 class="s-h2">Four ways to create.</h2>
+      <p class="s-lede">When something's worth keeping, Picfolio gives it a shape — and a place in your Library.</p>
+    </div>
+
+    <article class="s-keep" id="keep-slideshows">
+      <div class="s-keep-copy">
+        <span class="s-keep-num" style="background-image:linear-gradient(135deg, var(--hue-slideshow-a), var(--hue-slideshow-b));" aria-hidden="true">1</span>
+        <h3>Slideshows</h3>
+        <p>Keep the playing set — this order, this speed, this transition, this music — as a named show you can open and replay any time, from any page.</p>
+      </div>
+      <div class="s-keep-vig" aria-hidden="true">
+        <div class="s-save-vig">
+          <div class="s-save-stage"><img src="assets/scenes/scene-2.jpg" alt="" loading="lazy"></div>
+          <div class="s-save-bar">
+            <span class="s-save-pill"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="5" height="5" rx="1.2"></rect><rect x="9" y="2" width="5" height="5" rx="1.2"></rect><rect x="2" y="9" width="5" height="5" rx="1.2"></rect><rect x="9" y="9" width="5" height="5" rx="1.2"></rect></svg>Create</span>
+            <span class="s-save-pill"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="2.5" width="11" height="11" rx="2"></rect><path d="M8 5.6v4.8M5.6 8h4.8" stroke-linecap="round"></path></svg>Collect</span>
+            <span class="s-save-pill"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M8 2l6 3-6 3-6-3z"></path><path d="M2 8.6l6 3 6-3M2 11.4l6 3 6-3"></path></svg>Library</span>
+            <span class="s-save-pill save" id="saveVigBtn"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v7M5.2 6.8L8 9.6l2.8-2.8M3 12.5h10"></path></svg>Save<svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"></path></svg></span>
+          </div>
+          <div class="s-save-menu" id="saveVigMenu">
+            <div class="itm" data-si><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v7M5.2 6.8L8 9.6l2.8-2.8M3 12.5h10"></path></svg>Save the current image<span class="kbd">D</span></div>
+            <div class="itm" data-si><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M8 2l6 3-6 3-6-3z"></path><path d="M2 8.6l6 3 6-3"></path></svg>Save all images…<span class="n">24 images</span></div>
+            <div class="itm" data-si><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5.5"></circle><path d="M5.6 8l1.7 1.7 3.1-3.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Choose images to save…</div>
+            <div class="itm" data-si id="saveVigPro"><svg width="14" height="14" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.9v12.2c0 1.16 1.27 1.87 2.26 1.26l9.9-6.1a1.48 1.48 0 0 0 0-2.52l-9.9-6.1C9.27 4.03 8 4.74 8 5.9z"></path></svg>Save this slideshow…<span class="pro">Pro</span><span class="n">24 images</span></div>
+            <div class="note"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.5 4.2 2.1 6.9-5.6-4.2-5.6 4.2 2.1-6.9L3 8.9h6.6z"></path></svg>Keeping is Picfolio Pro — free for 14 days, no card.</div>
+          </div>
+          <div class="s-save-toast" id="saveVigToast"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"></path></svg>Saved “Venice by water” to your Library</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="s-keep" id="keep-sheets">
+      <div class="s-keep-copy">
+        <span class="s-keep-num" style="background-image:linear-gradient(135deg, var(--hue-sheet-a), var(--hue-sheet-b));" aria-hidden="true">2</span>
+        <h3>Contact sheets</h3>
+        <p>Turn any set into a named index of thumbnails — reopen it by name, print it, or use it as a picker.</p>
+      </div>
+      <div class="s-keep-vig" aria-hidden="true">
+        <div class="s-sheet" id="sheetVig">
+          <div class="s-pick-view" id="pickView">
+            <div class="s-pick-bar">
+              <strong>Create a contact sheet</strong>
+              <span class="acts">
+                <span class="s-pick-btn">Select all</span>
+                <span class="s-pick-btn">Clear all</span>
+                <span class="s-pick-btn go" id="pickGo">Create sheet (<span id="pickCount">0</span>)</span>
+                <span class="s-pick-btn">Cancel</span>
+              </span>
+            </div>
+            <div class="s-sheet-grid s-pick-grid">
+              <figure class="s-pick-tile" data-pt><span class="chk"></span><div class="s-sheet-box"><img src="assets/scenes/scene-1.jpg" alt="" loading="lazy"></div><figcaption>Kotor-quay-1.jpg</figcaption></figure>
+              <figure class="s-pick-tile" data-pt><span class="chk"></span><div class="s-sheet-box"><img src="assets/scenes/scene-2.jpg" alt="" loading="lazy"></div><figcaption>Blue-hour-2.jpg</figcaption></figure>
+              <figure class="s-pick-tile" data-pt><span class="chk"></span><div class="s-sheet-box"><img src="assets/scenes/scene-3.jpg" alt="" loading="lazy"></div><figcaption>Old-town-lantern-3.jpg</figcaption></figure>
+              <figure class="s-pick-tile" data-pt><span class="chk"></span><div class="s-sheet-box"><img src="assets/scenes/scene-4.jpg" alt="" loading="lazy"></div><figcaption>Ridge-walk-4.jpg</figcaption></figure>
+              <figure class="s-pick-tile" data-pt><span class="chk"></span><div class="s-sheet-box"><img src="assets/scenes/scene-5.jpg" alt="" loading="lazy"></div><figcaption>Harbour-lights-5.jpg</figcaption></figure>
+              <figure class="s-pick-tile" data-pt><span class="chk"></span><div class="s-sheet-box"><img src="assets/scenes/scene-6.jpg" alt="" loading="lazy"></div><figcaption>Adriatic-dusk-6.jpg</figcaption></figure>
+              <figure class="s-pick-tile" data-pt><span class="chk"></span><div class="s-sheet-box"><img src="assets/scenes/scene-7.jpg" alt="" loading="lazy"></div><figcaption>Kotor-quay-7.jpg</figcaption></figure>
+              <figure class="s-pick-tile" data-pt><span class="chk"></span><div class="s-sheet-box"><img src="assets/scenes/scene-8.jpg" alt="" loading="lazy"></div><figcaption>Blue-hour-8.jpg</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="s-keep" id="keep-moodboards">
+      <div class="s-keep-copy">
+        <span class="s-keep-num" style="background-image:linear-gradient(135deg, var(--hue-board-a), var(--hue-board-b));" aria-hidden="true">3</span>
+        <h3>Moodboards</h3>
+        <p>A little studio: pack tiles neatly or place them free, rotate, layer, add notes, sample a palette from the pixels themselves.</p>
+      </div>
+      <div class="s-keep-vig" aria-hidden="true">
+        <div class="s-board" id="boardVig">
+          <div class="s-pick-bar s-board-bar">
+            <strong>Moodboard — <span class="s-board-name">Harbour moodboard</span></strong>
+            <span class="acts">
+              <span class="s-pick-btn">Undo</span>
+              <span class="s-pick-btn">+ Add</span>
+              <span class="s-pick-btn" id="boardTidy">Tidy layout</span>
+              <span class="s-pick-btn" id="boardPaletteBtn">Palette</span>
+              <span class="s-pick-btn">Layout</span>
+              <span class="s-pick-btn go">Save</span>
+            </span>
+          </div>
+          <div class="s-board-canvas" id="boardCanvas">
+            <img class="s-bt" id="bt1" src="assets/scenes/scene-2.jpg" alt="" loading="lazy">
+            <img class="s-bt" id="bt2" src="assets/scenes/scene-3.jpg" alt="" loading="lazy">
+            <img class="s-bt" id="bt3" src="assets/scenes/scene-5.jpg" alt="" loading="lazy">
+            <img class="s-bt" id="bt4" src="assets/scenes/scene-1.jpg" alt="" loading="lazy">
+            <img class="s-bt" id="bt5" src="assets/scenes/scene-6.jpg" alt="" loading="lazy">
+            <img class="s-bt" id="bt6" src="assets/scenes/scene-8.jpg" alt="" loading="lazy">
+            <span class="s-board-anch" id="boardAnch"></span>
+            <span class="s-board-anch" id="boardAnch2" style="left:84%; top:65%;"></span>
+            <div class="s-board-palette" id="boardPalette">
+              <span style="background:#e8974f;"></span>
+              <span style="background:#3f6f8e;"></span>
+              <span style="background:#1d3557;"></span>
+              <span style="background:#f3d9a4;"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="s-keep" id="keep-scrapbooks">
+      <div class="s-keep-copy">
+        <span class="s-keep-num" style="background-image:linear-gradient(135deg, var(--hue-scrap-a), var(--hue-scrap-b));" aria-hidden="true">4</span>
+        <h3>Scrapbooks</h3>
+        <p>Multi-page albums with covers you design, journaling in a choice of lettering styles, washi tape, photo corners — printed full-bleed to PDF at true paper sizes.</p>
+      </div>
+      <div class="s-keep-vig" aria-hidden="true">
+        <div class="s-scrapv" id="scrapVig">
+          <div class="s-pick-bar s-board-bar">
+            <strong>Scrapbook — <span class="s-board-name">Adriatic scrapbook</span></strong>
+            <span class="acts">
+              <span class="s-pick-btn">Undo</span>
+              <span class="s-pick-btn" id="scrapAdd">+ Add</span>
+              <span class="s-pick-btn">Layout</span>
+              <span class="s-pick-btn">▸ Play</span>
+              <span class="s-pick-btn go">Save</span>
+            </span>
+          </div>
+          <div class="s-scrap-canvas" id="scrapCanvas">
+            <div class="s-sp" id="sp1"><img src="assets/scenes/scene-6.jpg" alt="" loading="lazy">
+              <span class="s-pcorner" style="left:-4px; top:-4px;"></span>
+              <span class="s-pcorner" style="right:-4px; top:-4px; transform:rotate(90deg);"></span>
+              <span class="s-pcorner" style="right:-4px; bottom:-4px; transform:rotate(180deg);"></span>
+              <span class="s-pcorner" style="left:-4px; bottom:-4px; transform:rotate(270deg);"></span>
+              <span class="cap">adriatic dusk</span></div>
+            <div class="s-sp" id="sp2"><img src="assets/scenes/scene-1.jpg" alt="" loading="lazy"><span class="cap">Kotor quay</span>
+              <span class="s-vtape" id="scrapTape"></span></div>
+            <div class="s-sp" id="sp3"><img src="assets/scenes/scene-4.jpg" alt="" loading="lazy"><span class="cap">ridge walk</span></div>
+            <div class="s-sp" id="sp4"><img src="assets/scenes/scene-8.jpg" alt="" loading="lazy">
+              <span class="cap s-sp-edit" id="scrapCap"><span class="ghost">add a caption…</span><span class="real">the ferry back</span></span></div>
+            <svg class="s-star" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6d4a3a" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3.2l2.5 5.4 5.9.6-4.4 4 1.2 5.8-5.2-3-5.2 3 1.2-5.8-4.4-4 5.9-.6z"></path></svg>
+            <svg class="s-heart" id="scrapHeart" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#6d4a3a" stroke-width="1.6" stroke-linecap="round"><path d="M12 20.1S3.6 15 3.6 8.9c0-3.1 2.2-5.2 4.7-5.2 1.6 0 2.9.8 3.7 2 .8-1.2 2.1-2 3.7-2 2.5 0 4.7 2.1 4.7 5.2 0 6.1-8.4 11.2-8.4 11.2z"></path></svg>
+            <span class="s-journal" id="scrapJournal">the light off the water, all evening</span>
+            <div class="s-note" id="scrapNote">print two for gran</div>
+            <span class="s-board-anch" id="scrapAnch" style="left:56%; top:52%;"></span>
+            <span class="s-board-anch" id="scrapJourAnch" style="left:42%; top:13%;"></span>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= YOUR LIBRARY ================= -->
+<section id="library" class="s-section s-stack s-alt-slate2">
+  <div class="s-wrap">
+    <p class="s-kicker">Your Library</p>
+    <h2 class="s-h2">Everything you save, in one place.</h2>
+    <p class="s-lede" style="margin-bottom:44px;">Every slideshow, contact sheet, moodboard and scrapbook you create is saved to your Library: cards with covers, search as you type, sort by newest, name or size. Rename in place, duplicate, convert one kind into another. Back the whole thing up to a single file, and restore it anywhere — nothing overwritten, ever.</p>
+
+    <div class="s-library-shell" aria-hidden="true">
+      <div class="gp-lh-bar">
+        <div><span class="gp-lh-title">Your Library</span><span class="gp-lh-total">4 items</span></div>
+        <div class="gp-lh-search"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M20 20l-4.6-4.6"></path></svg><span id="libQuery">Search your library<span class="q"></span></span></div>
+      </div>
+      <div class="gp-lh-body">
+        <div class="gp-lh-cat">
+        <div class="gp-lh-head"><span class="t">Slideshows</span><span class="c">1</span></div>
+        <div class="gp-lh-grid">
+          <div class="gp-lh-card" data-lib="venice by water" id="libCardSlideshow">
+            <div class="gp-lh-cover"><img class="gp-lh-thumb" src="assets/scenes/scene-1.jpg" alt="" loading="lazy" data-land="lib-cover"><span class="gp-lh-count">24 images</span></div>
+            <div class="gp-lh-meta"><span class="gp-lh-name">Venice by water</span><span class="gp-lh-hint">slideshow · Aug 15, 2026</span>
+              <div class="gp-lh-acts"><span class="gp-lh-act-play">Play</span><span class="gp-lh-act-more">…</span></div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="gp-lh-cat">
+        <div class="gp-lh-head"><span class="t">Contact sheets</span><span class="c">1</span></div>
+        <div class="gp-lh-grid">
+          <div class="gp-lh-card" data-lib="kotor contact sheet">
+            <div class="gp-lh-cover"><img class="gp-lh-thumb" src="assets/scenes/scene-3.jpg" alt="" loading="lazy"><span class="gp-lh-count">8 images</span></div>
+            <div class="gp-lh-meta"><span class="gp-lh-name">Kotor contact sheet</span><span class="gp-lh-hint">contact sheet · Aug 15, 2026</span>
+              <div class="gp-lh-acts"><span class="gp-lh-act-play">Open</span><span class="gp-lh-act-more">…</span></div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="gp-lh-cat">
+        <div class="gp-lh-head"><span class="t">Moodboards</span><span class="c">1</span></div>
+        <div class="gp-lh-grid">
+          <div class="gp-lh-card" data-lib="harbour moodboard">
+            <div class="gp-lh-cover"><img class="gp-lh-thumb" src="assets/scenes/scene-5.jpg" alt="" loading="lazy"><span class="gp-lh-count">6 images</span></div>
+            <div class="gp-lh-meta"><span class="gp-lh-name">Harbour moodboard</span><span class="gp-lh-hint">moodboard · Aug 15, 2026</span>
+              <div class="gp-lh-acts"><span class="gp-lh-act-play">Open</span><span class="gp-lh-act-more">…</span></div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="gp-lh-cat">
+        <div class="gp-lh-head"><span class="t">Scrapbooks</span><span class="c">1</span></div>
+        <div class="gp-lh-grid">
+          <div class="gp-lh-card" data-lib="adriatic scrapbook">
+            <div class="gp-lh-cover"><img class="gp-lh-thumb" src="assets/scenes/scene-7.jpg" alt="" loading="lazy"><span class="gp-lh-count">10 images</span></div>
+            <div class="gp-lh-meta"><span class="gp-lh-name">Adriatic scrapbook</span><span class="gp-lh-hint">scrapbook · Aug 15, 2026</span>
+              <div class="gp-lh-acts"><span class="gp-lh-act-play">Open</span><span class="gp-lh-act-more">…</span></div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TAKE IT ANYWHERE ================= -->
+<section id="export" class="s-section s-stack s-light s-mist">
+  <div class="s-wrap s-export-grid">
+    <div>
+      <p class="s-kicker">Take it anywhere</p>
+      <h2 class="s-h2">Send a slideshow as one file.</h2>
+      <p class="s-lede">Any slideshow you save can be exported as a single, self-contained web page. Here's what that means:</p>
+      <ol class="s-steps">
+        <li><strong>Save a slideshow</strong> — your images, in your order, at your speed, with your transition and music.</li>
+        <li><strong>Export it</strong> — Picfolio writes one .html file with every image, the settings and the soundtrack embedded inside.</li>
+        <li><strong>Send it to anyone</strong> — it opens with a double-click and plays on any computer. No extension needed. No internet needed.</li>
+      </ol>
+    </div>
+    <div class="s-export-vig" aria-hidden="true">
+      <div class="s-export-start" id="exportStart">
+        <div class="info">
+          <span class="k">Picfolio slideshow</span>
+          <div class="nm">Venice by water</div>
+          <span class="mt">24 images · about 1 min · Fade · 3s each</span><br>
+          <span class="s-export-play"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.9v12.2c0 1.16 1.27 1.87 2.26 1.26l9.9-6.1a1.48 1.48 0 0 0 0-2.52l-9.9-6.1C9.27 4.03 8 4.74 8 5.9z"></path></svg>Play slideshow</span>
+        </div>
+        <div class="s-export-deck">
+          <img src="assets/scenes/scene-6.jpg" alt="" loading="lazy">
+          <img src="assets/scenes/scene-4.jpg" alt="" loading="lazy">
+          <img src="assets/scenes/scene-1.jpg" alt="" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRIVATE BY DESIGN — the still moment ================= -->
+<section id="privacy" class="s-section s-stack s-alt-base">
+  <div class="s-wrap s-priv-grid">
+    <div>
+      <p class="s-kicker">Private by design</p>
+      <h2 class="s-h2">Everything stays on your machine.</h2>
+      <p class="s-lede">No accounts, no servers, no analytics, no tracking. There is nothing to sign up for and nowhere to send your data — your images, your library, your disk.</p>
+      <p class="s-lede" style="margin-top:12px;">Folders from your computer play fully offline — nothing is ever uploaded. This site keeps the same promise: no cookies, no trackers.</p>
+    </div>
+    <ul class="s-priv-list">
+      <li><span class="dot"></span><div><strong>No accounts</strong><span>Nothing to sign up for, ever.</span></div></li>
+      <li><span class="dot"></span><div><strong>No servers</strong><span>Your library lives in your browser, on your devices.</span></div></li>
+      <li><span class="dot"></span><div><strong>No analytics</strong><span>Not a single event is recorded or sent.</span></div></li>
+      <li><span class="dot"></span><div><strong>No tracking</strong><span>Picfolio runs only where and when you invoke it.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section id="pricing" class="s-section s-alt-navy s-stack s-pricing">
+  <div class="s-wrap">
+    <p class="s-kicker">Pricing</p>
+    <h2 class="s-h2">Play free. Keep with Pro. £29, once. 14-day trial.</h2>
+    <div class="s-tiers">
+      <article class="s-tier">
+        <div class="tier-head"><span class="nm">Free</span><span class="price">£0</span></div>
+        <p class="tagline">The whole player, forever.</p>
+        <ul class="s-ticks">
+          <li>Play any web page or local folder</li>
+          <li>Every transition, all filters</li>
+          <li>Favourites</li>
+          <li>Collect as you go, across sites</li>
+          <li>Image downloads</li>
+        </ul>
+      </article>
+      <article class="s-tier pro">
+        <span class="tier-tag">14-day free trial</span>
+        <div class="tier-head"><span class="nm">Picfolio Pro</span><span class="price">£29 <em>once</em></span></div>
+        <p class="tagline">Keep what you make.</p>
+        <ul class="s-ticks">
+          <li>Everything in Free</li>
+          <li>Save slideshows, contact sheets, moodboards and scrapbooks</li>
+          <li>A home for everything you make — search, sort and reopen</li>
+          <li>Print and export to PDF</li>
+          <li>Share slideshows as one portable file that plays anywhere</li>
+        </ul>
+        <a class="gp-pro-trial-btn js-store-cta"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.9v12.2c0 1.16 1.27 1.87 2.26 1.26l9.9-6.1a1.48 1.48 0 0 0 0-2.52l-9.9-6.1C9.27 4.03 8 4.74 8 5.9z"></path></svg>Try Picfolio Pro free for 14 days</a>
+        <p class="gp-pro-trial-note">No card. Nothing starts until you keep something.</p>
+        <div class="s-offer">
+          <a class="gp-pro-buy js-store-cta">Get Picfolio Pro — £29</a>
+          <p class="keep">Everything you saved during the trial is still yours.</p>
+        </div>
+        <p class="s-trial-line">The trial starts only when you first save something you've made — no card, nothing to cancel. Everything you save during the trial stays yours.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" class="s-section s-stack s-alt-ink">
+  <div class="s-wrap">
+    <p class="s-kicker">Questions</p>
+    <h2 class="s-h2" style="margin-bottom:38px;">Your questions, answered.</h2>
+    <div class="s-faq">
+      <details>
+        <summary>Is £29 really the whole price?</summary>
+        <p>Yes — Picfolio Pro is £29, one payment, no subscription. The 14-day trial gives you everything Pro does. No card. The trial starts only when you first save something you've made.</p>
+      </details>
+      <details>
+        <summary>What's free, forever?</summary>
+        <p>The whole player: every transition, all filters, favourites, the collection and image downloads. Playing never costs anything — Pro is only for saving what you make: slideshows, contact sheets, moodboards and scrapbooks.</p>
+      </details>
+      <details>
+        <summary>What happens when the trial ends?</summary>
+        <p>Everything you saved during the trial is still yours — it stays in your Library and keeps working. Saving anything new needs Picfolio Pro.</p>
+      </details>
+      <details>
+        <summary>Where do my images and library live?</summary>
+        <p>On your machine. No accounts, no servers, no analytics, no tracking. Your Library lives in your browser's extension storage, and you can back the whole thing up to a single file and restore it anywhere.</p>
+      </details>
+      <details>
+        <summary>Does it work offline, with my own folders?</summary>
+        <p>Yes. Point Picfolio at any folder on your computer and it plays fully offline — the images are read in place and never uploaded. Exported slideshows are one self-contained file that plays on any computer with a double-click.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 </main>
+
+<footer class="s-footer">
+  <div class="s-wrap">
+    <span class="s-footer-left"><img src="assets/picfolio-solid-roundel-new.svg" alt="" width="22" height="22">© Picfolio 2026</span>
+    <nav class="s-footer-nav" aria-label="Footer">
+      <a href="privacy.html">Privacy</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
