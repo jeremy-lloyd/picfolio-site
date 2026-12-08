@@ -999,13 +999,18 @@ section.s-stack:nth-of-type(even) { clip-path: polygon(0 0, 100% 56px, 100% 100%
 .s-light .s-kicker { color: #1f6453; }
 .tier-head .price em { color: #5d627a; }
 .s-page-main em { color: #5d627a; }
+.s-page .s-footer-left { color: #5d627a; }
 @media (min-width: 980px) { .s-nav-menu { min-width: 252px; } }
-.s-nav-menu a.s-nav-sep { margin-top: 6px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); }
+/* Two header menus. The group label shows only in the phone menu, where both lists run in one column. */
+.s-nav-grp { display: none; }
 @media (max-width: 900px) {
   .s-fp-hero { padding: 108px 20px 54px; }
   .s-fp-sec { padding: 58px 20px; }
   .s-fp-grid, .s-prose, .s-fp-plans { grid-template-columns: minmax(0, 1fr); gap: 34px; }
   .s-more-grid { grid-template-columns: minmax(0, 1fr); }
-  .s-nav-menu a.s-nav-sep { margin-top: 0; padding-top: 12px; border-top: none; }
 }
 @media (min-width: 901px) and (max-width: 1100px) { .s-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 979px) {
+  .s-nav-grp { display: block; padding: 18px 0 4px; font-size: 11px; font-weight: 800; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--accent); }
+}
