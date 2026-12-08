@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Picfolio — every page is a gallery</title>
-<meta name="description" content="Play any web page's images as a full-screen slideshow, and keep what you find: slideshows, contact sheets, moodboards, scrapbooks. Private by design. £29 once.">
+<title>Picfolio: Image Slideshow Chrome Extension for Any Page</title>
+<meta name="description" content="Free Chrome extension: play the images on any web page or folder as a full-screen slideshow. Keep slideshows, moodboards and scrapbooks with Pro, £29 once.">
 <link rel="canonical" href="https://picfolio.co.uk/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Picfolio">
-<meta property="og:title" content="Picfolio — every page is a gallery">
-<meta property="og:description" content="Play any web page's images as a beautiful full-screen slideshow, and keep what you find. Private by design. £29 once.">
+<meta property="og:title" content="Picfolio: image slideshows from any web page or folder">
+<meta property="og:description" content="A Chrome extension that plays the images on any web page, or in any folder, as a full-screen slideshow. Make contact sheets, moodboards and scrapbooks. Private by design.">
 <meta property="og:url" content="https://picfolio.co.uk/">
 <meta property="og:image" content="https://picfolio.co.uk/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Picfolio — every page is a gallery">
-<meta name="twitter:description" content="Play any web page's images as a beautiful full-screen slideshow, and keep what you find. Private by design. £29 once.">
+<meta name="twitter:title" content="Picfolio: image slideshows from any web page or folder">
+<meta name="twitter:description" content="A Chrome extension that plays the images on any web page, or in any folder, as a full-screen slideshow. Make contact sheets, moodboards and scrapbooks. Private by design.">
 <meta name="twitter:image" content="https://picfolio.co.uk/assets/og.png">
 <link rel="icon" type="image/svg+xml" href="assets/picfolio-solid-roundel-new.svg">
 <link rel="icon" type="image/png" sizes="128x128" href="assets/icon128.png">
@@ -60,7 +60,7 @@
    "@type": "WebPage",
    "@id": "https://picfolio.co.uk/#webpage",
    "url": "https://picfolio.co.uk/",
-   "name": "Picfolio — every page is a gallery",
+   "name": "Picfolio: Image Slideshow Chrome Extension for Any Page",
    "isPartOf": {
     "@id": "https://picfolio.co.uk/#website"
    },
@@ -156,17 +156,18 @@
   <div class="s-header-in">
   <a class="s-brand" href="./"><img src="assets/picfolio-solid-roundel-new.svg" alt="" width="26" height="26">Picfolio</a>
   <input type="checkbox" id="navCheck" class="s-nav-check" aria-label="Menu">
-  <label for="navCheck" class="s-nav-burger" aria-label="Menu"><span></span><span></span><span></span></label>
+  <label for="navCheck" class="s-nav-burger"><span></span><span></span><span></span></label>
   <nav class="s-nav" aria-label="Site">
     <div class="s-nav-drop">
       <a href="#play" aria-haspopup="true">Features<svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></a>
       <div class="s-nav-menu">
-        <a href="#play">The player</a>
-        <a href="#collect">Collect as you go</a>
-        <a href="#keep-slideshows">Slideshows</a>
-        <a href="#keep-sheets">Contact sheets</a>
-        <a href="#keep-moodboards">Moodboards</a>
-        <a href="#keep-scrapbooks">Scrapbooks</a>
+        <a href="image-slideshow-chrome-extension.html">Slideshow from any web page</a>
+        <a href="folder-slideshow.html">Slideshow from a folder</a>
+        <a href="download-all-images-from-page.html">Download images from a page</a>
+        <a href="contact-sheet-maker.html">Contact sheet maker</a>
+        <a href="moodboard-maker.html">Moodboard maker</a>
+        <a href="scrapbook-maker.html">Scrapbook maker</a>
+        <a class="s-nav-sep" href="#collect">Collect as you go</a>
         <a href="#library">Your Library</a>
         <a href="#export">Share as one file</a>
         <a href="#privacy">Private by design</a>
@@ -187,8 +188,7 @@
       <h1>Turn the images on any web page, or in any folder, into an instant slideshow.</h1>
       <p class="s-lede" style="text-wrap:pretty;">Picfolio gathers the images from the page you’re viewing — or a folder on your computer — and plays them full-screen. Download the ones you love, save the show, or turn the set into a contact sheet, moodboard or scrapbook. Everything stays on your computer.</p>
       <div class="s-hero-cta">
-        <a class="s-cta js-store-cta">Coming soon to the Chrome Web Store</a>
-        <span class="s-cta-note js-store-note">In closed beta — launching soon.</span>
+        <a class="s-cta js-store-cta" href="https://chromewebstore.google.com/detail/lljailbpaafecmhmjoihmepnafbdemfd" rel="noopener">Add to Chrome, free</a>
       </div>
     </div>
     <div class="s-hero-frags" id="heroFrags" aria-hidden="true">
@@ -253,7 +253,7 @@
     <div class="s-play-copy">
       <p class="s-kicker">The player</p>
       <h2 class="s-h2">Play images from anywhere.</h2>
-      <p class="s-lede" style="max-width:none;">Create a slideshow from images on any web page or any folder on your computer.</p>
+      <p class="s-lede" style="max-width:none;">Create a slideshow from images on <a class="s-inlink" href="image-slideshow-chrome-extension.html">any web page</a> or <a class="s-inlink" href="folder-slideshow.html">any folder on your computer</a>.</p>
     </div>
 
     <div class="s-vignette-frame" aria-hidden="true">
@@ -286,6 +286,10 @@
     <button type="button" class="s-vig-seg" data-beat="5" style="flex-grow:233;"><span class="bar"><i></i></span><span class="lbl">Choose a transition</span></button>
   </div>
   <p class="s-hero-caption" id="playerCommentary" style="margin-top:12px;">The player — set the pace, loop and shuffle, add a soundtrack, heart favourites as you watch, scrub with hover previews.</p>
+  <div class="s-home-shot">
+    <figure class="s-shot"><img src="assets/shots/player.webp" alt="Picfolio playing a web page&#x27;s photos as a full-screen slideshow, with the pace and transition controls showing" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Picfolio in Chrome, playing the images from a gallery page.</figcaption></figure>
+    <p class="s-keep-link">See how the <a class="s-inlink" href="image-slideshow-chrome-extension.html">image slideshow extension</a> works, or how to <a class="s-inlink" href="folder-slideshow.html">play a folder of photos as a slideshow</a>.</p>
+  </div>
   </div>
 </section>
 
@@ -297,6 +301,7 @@
         <p class="s-kicker">Collect as you go</p>
         <h2 class="s-h2">Gather images from every page you visit.</h2>
         <p class="s-lede">Collect any image as you browse and it joins your collection — one running set that follows you across tabs, sites and restarts. When you're done browsing, play the whole collection as a slideshow, save it as a zip, or turn it into a moodboard or scrapbook.</p>
+        <p class="s-keep-link">More on how to <a class="s-inlink" href="download-all-images-from-page.html">download all the images from a web page</a>.</p>
       </div>
       <div class="s-collect-vig" id="collectVig" aria-hidden="true">
         <div class="s-cwin">
@@ -343,6 +348,7 @@
         <span class="s-keep-num" style="background-image:linear-gradient(135deg, var(--hue-slideshow-a), var(--hue-slideshow-b));" aria-hidden="true">1</span>
         <h3>Slideshows</h3>
         <p>Keep the playing set — this order, this speed, this transition, this music — as a named show you can open and replay any time, from any page.</p>
+        <p class="s-keep-link">How the <a class="s-inlink" href="image-slideshow-chrome-extension.html">image slideshow Chrome extension</a> plays a page.</p>
       </div>
       <div class="s-keep-vig" aria-hidden="true">
         <div class="s-save-vig">
@@ -370,6 +376,7 @@
         <span class="s-keep-num" style="background-image:linear-gradient(135deg, var(--hue-sheet-a), var(--hue-sheet-b));" aria-hidden="true">2</span>
         <h3>Contact sheets</h3>
         <p>Turn any set into a named index of thumbnails — reopen it by name, print it, or use it as a picker.</p>
+        <p class="s-keep-link">More about the <a class="s-inlink" href="contact-sheet-maker.html">contact sheet maker</a>.</p>
       </div>
       <div class="s-keep-vig" aria-hidden="true">
         <div class="s-sheet" id="sheetVig">
@@ -403,6 +410,7 @@
         <span class="s-keep-num" style="background-image:linear-gradient(135deg, var(--hue-board-a), var(--hue-board-b));" aria-hidden="true">3</span>
         <h3>Moodboards</h3>
         <p>A little studio: pack tiles neatly or place them free, rotate, layer, add notes, sample a palette from the pixels themselves.</p>
+        <p class="s-keep-link">More about the <a class="s-inlink" href="moodboard-maker.html">moodboard maker</a>.</p>
       </div>
       <div class="s-keep-vig" aria-hidden="true">
         <div class="s-board" id="boardVig">
@@ -442,6 +450,7 @@
         <span class="s-keep-num" style="background-image:linear-gradient(135deg, var(--hue-scrap-a), var(--hue-scrap-b));" aria-hidden="true">4</span>
         <h3>Scrapbooks</h3>
         <p>Multi-page albums with covers you design, journaling in a choice of lettering styles, washi tape, photo corners — printed full-bleed to PDF at true paper sizes.</p>
+        <p class="s-keep-link">More about the <a class="s-inlink" href="scrapbook-maker.html">scrapbook maker</a>.</p>
       </div>
       <div class="s-keep-vig" aria-hidden="true">
         <div class="s-scrapv" id="scrapVig">
@@ -619,10 +628,10 @@
           <li>Print and export to PDF</li>
           <li>Share slideshows as one portable file that plays anywhere</li>
         </ul>
-        <a class="gp-pro-trial-btn js-store-cta"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.9v12.2c0 1.16 1.27 1.87 2.26 1.26l9.9-6.1a1.48 1.48 0 0 0 0-2.52l-9.9-6.1C9.27 4.03 8 4.74 8 5.9z"></path></svg>Try Picfolio Pro free for 14 days</a>
+        <a class="gp-pro-trial-btn js-store-cta" href="https://chromewebstore.google.com/detail/lljailbpaafecmhmjoihmepnafbdemfd" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.9v12.2c0 1.16 1.27 1.87 2.26 1.26l9.9-6.1a1.48 1.48 0 0 0 0-2.52l-9.9-6.1C9.27 4.03 8 4.74 8 5.9z"></path></svg>Try Picfolio Pro free for 14 days</a>
         <p class="gp-pro-trial-note">No card. Nothing starts until you keep something.</p>
         <div class="s-offer">
-          <a class="gp-pro-buy js-store-cta">Get Picfolio Pro — £29</a>
+          <a class="gp-pro-buy js-store-cta" href="https://chromewebstore.google.com/detail/lljailbpaafecmhmjoihmepnafbdemfd" rel="noopener">Get Picfolio Pro — £29</a>
           <p class="keep">Everything you saved during the trial is still yours.</p>
         </div>
         <p class="s-trial-line">The trial starts only when you first save something you've made — no card, nothing to cancel. Everything you save during the trial stays yours.</p>
@@ -658,6 +667,7 @@
         <p>Yes. Point Picfolio at any folder on your computer and it plays fully offline — the images are read in place and never uploaded. Exported slideshows are one self-contained file that plays on any computer with a double-click.</p>
       </details>
     </div>
+    <p class="s-fp-more-help">More answers on the <a class="s-inlink" href="support.html">Picfolio support page</a>.</p>
   </div>
 </section>
 
@@ -667,8 +677,20 @@
   <div class="s-wrap">
     <span class="s-footer-left"><img src="assets/picfolio-solid-roundel-new.svg" alt="" width="22" height="22">© Picfolio 2026</span>
     <nav class="s-footer-nav" aria-label="Footer">
+      <a href="./">Home</a>
       <a href="privacy.html">Privacy</a>
       <a href="support.html">Support</a>
+    </nav>
+  </div>
+  <div class="s-wrap s-footer-feat-row">
+    <nav class="s-footer-nav s-footer-feat" aria-label="Features">
+      <span class="s-footer-lbl">Features</span>
+      <a href="image-slideshow-chrome-extension.html">Slideshow from any web page</a>
+      <a href="folder-slideshow.html">Slideshow from a folder</a>
+      <a href="download-all-images-from-page.html">Download images from a page</a>
+      <a href="contact-sheet-maker.html">Contact sheet maker</a>
+      <a href="moodboard-maker.html">Moodboard maker</a>
+      <a href="scrapbook-maker.html">Scrapbook maker</a>
     </nav>
   </div>
 </footer>

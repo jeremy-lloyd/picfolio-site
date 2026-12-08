@@ -12,7 +12,7 @@
   if (typeof LAUNCH !== "undefined" && LAUNCH && typeof STORE_URL === "string" && STORE_URL) {
     ctas.forEach(function (a) { a.setAttribute("href", STORE_URL); a.setAttribute("rel", "noopener"); });
     var heroCta = document.querySelector(".s-hero .js-store-cta");
-    if (heroCta) heroCta.textContent = "Add to Chrome — free";
+    if (heroCta) heroCta.textContent = "Add to Chrome, free";
     var note = document.querySelector(".js-store-note");
     if (note) note.remove();
   }
