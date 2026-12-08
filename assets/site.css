@@ -1001,6 +1001,10 @@ section.s-stack:nth-of-type(even) { clip-path: polygon(0 0, 100% 56px, 100% 100%
 .s-page-main em { color: #5d627a; }
 .s-page .s-footer-left { color: #5d627a; }
 @media (min-width: 761px) { .s-nav-menu { min-width: 252px; } }
+/* Smooth scrolling only once the page has settled (site.js adds .s-smooth); see site.js. */
+html { scroll-behavior: auto; }
+html.s-smooth { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html.s-smooth { scroll-behavior: auto; } }
 /* Two header menus. The group label shows only in the phone menu, where both lists run in one column. */
 .s-nav-grp { display: none; }
 @media (max-width: 900px) {

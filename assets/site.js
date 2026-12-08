@@ -25,6 +25,30 @@
     });
   }
 
+  /* ---------- arriving at /#section from another page ----------
+     Smooth scrolling is for clicks inside this page. On arrival the browser used to start an
+     animated scroll to the section, and ScrollTrigger, measuring the page when it finished
+     loading, cancelled it part-way, leaving the visitor near the top. So the page starts with
+     instant scrolling (site.css), lands on the section, is put right once more after load in
+     case late images moved it, and only then turns smooth scrolling on. */
+  (function () {
+    var root = document.documentElement, touched = false;
+    function mark() { touched = true; }
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
+      window.addEventListener(ev, mark, { passive: true, once: true });
+    });
+    function settle() {
+      var id = "";
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+      var el = id && document.getElementById(id);
+      if (el && !touched && Math.abs(el.getBoundingClientRect().top) > 4) el.scrollIntoView();
+    }
+    function ready() {
+      setTimeout(function () { settle(); root.classList.add("s-smooth"); }, 400);
+    }
+    if (document.readyState === "complete") ready(); else window.addEventListener("load", ready);
+  })();
+
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* ≤760px: the hero animation still runs; every other vignette stays as its
      CSS-composed still (guards at the top of each initialiser below) */
