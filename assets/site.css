@@ -951,7 +951,7 @@ section.s-stack:nth-of-type(even) { clip-path: polygon(0 0, 100% 56px, 100% 100%
 .s-fp-hero .s-lede + .s-lede { margin-top: 12px; }
 .s-fp-hero .s-hero-cta { margin-top: 30px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .s-fp .s-cta:hover { filter: brightness(1.06); text-decoration: none; }
-.s-crumb { display: flex; align-items: center; gap: 9px; margin: 0 0 26px; font-size: 12.5px; font-weight: 600; color: #b9bed6; }
+.s-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px; margin: 0 0 26px; font-size: 12.5px; font-weight: 600; color: #b9bed6; }
 .s-crumb a { color: #b9bed6; text-decoration: underline; text-underline-offset: 3px; }
 .s-crumb a:hover { color: #e6e8f2; }
 .s-crumb-sep::before { content: "\203A"; }
@@ -991,7 +991,30 @@ section.s-stack:nth-of-type(even) { clip-path: polygon(0 0, 100% 56px, 100% 100%
 .tier-head .price em { color: #5d627a; }
 .s-page-main em { color: #5d627a; }
 .s-page .s-footer-left { color: #5d627a; }
-@media (min-width: 761px) { .s-nav-menu { min-width: 252px; } }
+@media (min-width: 761px) { .s-nav-menu { min-width: 252px; } .s-nav-menu a.s-nav-all + a { padding-top: 13px; } }
+/* "All guides" leads the Guides list in the phone menu only; on desktop the word Guides is the link. */
+.s-nav-menu a.s-nav-all { display: none; }
+/* The Guides home page (guides.html): two groups of three cards, each card one link to a guide. */
+.s-hub-hero { padding-bottom: 58px; }
+.s-fp-sec .s-h2 + .s-lede { margin: 0; }
+.s-guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 30px; }
+.s-guide-card { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 14px;
+  background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.12);
+  transition: border-color .18s ease, background .18s ease; }
+.s-guide-card:hover, .s-guide-card:focus-within { border-color: rgba(143,205,189,.6); background: rgba(143,205,189,.07); }
+.s-guide-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover;
+  background: #0c101f; border-bottom: 1px solid rgba(255,255,255,.1); }
+.s-guide-body { display: flex; flex-direction: column; flex: 1; padding: 20px 22px 22px; }
+.s-guide-card h3 { margin: 0 0 8px; font-family: var(--display-font); font-size: 18px; font-weight: 650; line-height: 1.3; }
+.s-guide-card h3 a { color: #e6e8f2; }
+.s-guide-card h3 a:hover { text-decoration: none; }
+.s-guide-card h3 a::after { content: ""; position: absolute; inset: 0; }
+.s-guide-card h3 a:focus-visible { outline: none; }
+.s-guide-card:has(h3 a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.s-guide-card p { margin: 0 0 16px; color: #b9bed6; font-size: 14.5px; line-height: 1.6; }
+.s-guide-go { margin-top: auto; color: var(--accent); font-size: 13.5px; font-weight: 700; }
+.s-guide-go::after { content: "\203A"; margin-left: 7px; }
+.s-hub-end { margin-top: 0; }
 /* Smooth scrolling only once the page has settled (site.js adds .s-smooth); see site.js. */
 html { scroll-behavior: auto; }
 html.s-smooth { scroll-behavior: smooth; }
@@ -1003,11 +1026,18 @@ html.s-smooth { scroll-behavior: smooth; }
   .s-fp-sec { padding: 58px 20px; }
   .s-fp-grid, .s-prose, .s-fp-plans { grid-template-columns: minmax(0, 1fr); gap: 34px; }
   .s-more-grid { grid-template-columns: minmax(0, 1fr); }
+  .s-guide-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 24px; }
+}
+/* Between phone and desktop widths a guide card runs sideways: picture left, words right. */
+@media (min-width: 600px) and (max-width: 900px) {
+  .s-guide-card { flex-direction: row; align-items: stretch; }
+  .s-guide-card img { width: 42%; height: auto; border-bottom: none; border-right: 1px solid rgba(255,255,255,.1); }
 }
 @media (min-width: 901px) and (max-width: 1100px) { .s-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   .s-nav-grp { display: block; padding: 18px 0 4px; font-size: 11px; font-weight: 800; letter-spacing: .14em;
     text-transform: uppercase; color: var(--accent); }
+  .s-nav-menu a.s-nav-all { display: block; }
   /* In the phone menu the links of a group sit indented under its heading, and Pricing and Support,
      which belong to no group, are set apart below a rule in larger, brighter type. */
   .s-nav-menu a { padding-left: 14px; }
