@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="assets/picfolio-solid-roundel-new.svg">
 <link rel="icon" type="image/png" sizes="128x128" href="assets/icon128.png">
-<link rel="stylesheet" href="assets/site.css?v=20261208b">
+<link rel="stylesheet" href="assets/site.css?v=20261208c">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -62,13 +62,40 @@
 </head>
 <body class="s-page">
 <a class="s-skip" href="#main">Skip to content</a>
-<header class="s-header">
+<header class="s-header" id="siteHeader">
   <div class="s-header-in">
-  <a class="s-brand" href="index.html"><img src="assets/picfolio-solid-roundel-new.svg" alt="" width="26" height="26">Picfolio</a>
+  <a class="s-brand" href="./"><img src="assets/picfolio-solid-roundel-new.svg" alt="" width="26" height="26">Picfolio</a>
+  <input type="checkbox" id="navCheck" class="s-nav-check" aria-label="Menu">
+  <label for="navCheck" class="s-nav-burger"><span></span><span></span><span></span></label>
   <nav class="s-nav" aria-label="Site">
-    <a href="index.html">Home</a>
-    <a href="index.html#play">Features</a>
-    <a href="index.html#pricing">Pricing</a>
+    <div class="s-nav-drop">
+      <a href="./#play" aria-haspopup="true">Features<svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></a>
+      <span class="s-nav-grp">Features</span>
+      <div class="s-nav-menu">
+        <a href="./#play">The player</a>
+        <a href="./#collect">Collect as you go</a>
+        <a href="./#keep-slideshows">Slideshows</a>
+        <a href="./#keep-sheets">Contact sheets</a>
+        <a href="./#keep-moodboards">Moodboards</a>
+        <a href="./#keep-scrapbooks">Scrapbooks</a>
+        <a href="./#library">Your Library</a>
+        <a href="./#export">Share as one file</a>
+        <a href="./#privacy">Private by design</a>
+      </div>
+    </div>
+    <div class="s-nav-drop">
+      <a href="image-slideshow-chrome-extension.html" aria-haspopup="true">Guides<svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></a>
+      <span class="s-nav-grp">Guides</span>
+      <div class="s-nav-menu">
+        <a href="image-slideshow-chrome-extension.html">Slideshow from any web page</a>
+        <a href="folder-slideshow.html">Slideshow from a folder</a>
+        <a href="download-all-images-from-page.html">Download images from a page</a>
+        <a href="contact-sheet-maker.html">Contact sheet maker</a>
+        <a href="moodboard-maker.html">Moodboard maker</a>
+        <a href="scrapbook-maker.html">Scrapbook maker</a>
+      </div>
+    </div>
+    <a href="./#pricing">Pricing</a>
     <a href="support.html">Support</a>
   </nav>
   </div>
