@@ -940,8 +940,8 @@ section.s-stack:nth-of-type(even) { clip-path: polygon(0 0, 100% 56px, 100% 100%
 
 /* ============================================================
    Feature pages (image-slideshow-chrome-extension.html and the
-   five others), the shared footer feature list, and the body
-   links and screenshot added to the home page. Added Dec 2026.
+   five others), the two header menus, and the body links
+   added to the home page. Added Dec 2026.
    ============================================================ */
 .s-fp-hero { padding: 132px 28px 70px;
   background: radial-gradient(1100px 480px at 82% -12%, rgba(143,205,189,.13), transparent 62%), #0c101f; }
@@ -967,12 +967,9 @@ section.s-stack:nth-of-type(even) { clip-path: polygon(0 0, 100% 56px, 100% 100%
 .s-prose p { margin: 0 0 15px; color: #c3c8dc; font-size: 16px; line-height: 1.75; text-wrap: pretty; }
 .s-prose p:last-child { margin-bottom: 0; }
 .s-prose .s-shot { margin-top: 22px; }
-.s-prose a, .s-inlink, .s-fp-more-help a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.s-prose a:hover, .s-inlink:hover, .s-fp-more-help a:hover { color: #e6e8f2; }
-.s-fp-more-help { margin: 26px 0 0; color: #b9bed6; font-size: 14.5px; }
+.s-prose a, .s-inlink { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.s-prose a:hover, .s-inlink:hover { color: #e6e8f2; }
 .s-keep-link { margin: 12px 0 0; color: #b9bed6; font-size: 14.5px; line-height: 1.6; }
-.s-home-shot { max-width: 980px; margin: 44px auto 0; }
-.s-home-shot .s-keep-link { text-align: center; margin-top: 16px; }
 .s-fp-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 920px; margin-top: 26px; }
 .s-fp-plan { background: #fff; border: 1px solid var(--light-border); border-radius: 16px; padding: 24px 26px 26px; }
 .s-fp-plan.pro { border-color: rgba(47,145,121,.55); box-shadow: 0 14px 40px rgba(22,51,43,.08); }
@@ -988,12 +985,6 @@ section.s-stack:nth-of-type(even) { clip-path: polygon(0 0, 100% 56px, 100% 100%
 .s-more-card strong { display: block; color: #e6e8f2; font-size: 16px; margin-bottom: 4px; }
 .s-more-card span { display: block; color: #b9bed6; font-size: 13.5px; line-height: 1.55; }
 .s-fp-end { margin-top: 56px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
-.s-footer-feat-row { margin-top: 22px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.07); }
-.s-page .s-footer-feat-row { border-top-color: var(--light-border); }
-.s-footer .s-footer-feat-row.s-wrap { justify-content: flex-start; }
-.s-footer-feat { flex-wrap: wrap; gap: 10px 22px; align-items: center; }
-.s-footer-lbl { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #9aa0bf; }
-.s-page .s-footer-lbl { color: #5d627a; }
 /* Contrast fixes for three small labels on the home page (Lighthouse accessibility). */
 #library .s-kicker { color: #a9dccf; }
 .s-light .s-kicker { color: #1f6453; }
@@ -1017,6 +1008,12 @@ html.s-smooth { scroll-behavior: smooth; }
 @media (max-width: 760px) {
   .s-nav-grp { display: block; padding: 18px 0 4px; font-size: 11px; font-weight: 800; letter-spacing: .14em;
     text-transform: uppercase; color: var(--accent); }
+  /* In the phone menu the links of a group sit indented under its heading, and Pricing and Support,
+     which belong to no group, are set apart below a rule in larger, brighter type. */
+  .s-nav-menu a { padding-left: 14px; }
+  .s-nav-menu a:last-child { border-bottom: none; }
+  .s-nav > a { padding: 15px 0; font-size: 15.5px; font-weight: 700; color: #e6e8f2; }
+  .s-nav-drop + a { margin-top: 14px; border-top: 1px solid rgba(255,255,255,.2); }
 }
 /* The same header on the light pages (support, privacy): a light dropdown and a light phone menu. */
 .s-page .s-nav-menu::before { background: rgba(255,255,255,.98); border-color: var(--light-border);
@@ -1027,4 +1024,6 @@ html.s-smooth { scroll-behavior: smooth; }
   .s-page .s-nav-check:checked ~ .s-nav { background: #f6f7fb; border-bottom-color: var(--light-border); }
   .s-page .s-nav a { border-bottom-color: rgba(22,24,31,.08); }
   .s-page .s-nav-grp { color: #1f6453; }
+  .s-page .s-nav > a { color: var(--light-ink); }
+  .s-page .s-nav-drop + a { border-top-color: rgba(22,24,31,.22); }
 }
